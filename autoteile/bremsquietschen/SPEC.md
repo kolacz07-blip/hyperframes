@@ -1,0 +1,4 @@
+GOAL: Der Zuschauer erkennt, welches Bremsgeräusch was bedeutet: nur morgens/nach Regen = Flugrost (harmlos, nach ein paar Bremsungen weg); helles Pfeifen bei jedem Bremsen = oft der Verschleißanzeiger, Beläge fast runter; Schleifen/Kratzen = Metall auf Metall, ruiniert die Scheibe → sofort Werkstatt.
+REZEPT (nach der Auswertung bis Eiskratzen): das Drama zuerst (ab Bild 0 glühende Scheibe, Funken, Quietsch-Ringe, Bild ruckt, echtes Quietschen leise unter der Stimme), persönliches Problem statt Regel, Bitte ums Teilen.
+OUTPUT: HyperFrames, 1080 x 1920 (TikTok 9:16), 30 fps · TIME: 29.2 s (atempo 1.18) · kein „Teil X“
+LOOK: 3D-Bremse aus Teil 2 (Scheibe, roter Sattel, Beläge, Riefen, Funken, Ringe), orange Kuppel. Karten oben: ✓ grün (Flugrost), ! gelb (Verschleißanzeiger), ✗ rot (Metall auf Metall); Scheibe rostig → blank; Verschleißanzeiger-Lasche am Belag; Riefen + blaue Scheibe bei Metall auf Metall.

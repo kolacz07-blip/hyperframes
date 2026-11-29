@@ -1,0 +1,115 @@
+{
+  "title": "Bremsen quietschen? Das bedeutet es",
+  "note": "Neues Rezept: das Drama ab Bild 0 (Funken, Quietschen, glühende Scheibe), persönliches Problem, Ende: Bitte ums Teilen. Kein „Teil X“.",
+  "duration": 29.2,
+  "lines": [
+    {
+      "id": "l1",
+      "start": 0.05,
+      "end": 3,
+      "text": "Deine Bremsen quietschen? Das kann harmlos sein – oder richtig teuer werden."
+    },
+    {
+      "id": "l2",
+      "start": 3.2,
+      "end": 7.4,
+      "text": "Nur morgens oder nach Regen? Das ist Flugrost auf der Scheibe. Der ist nach ein paar Bremsungen weg."
+    },
+    {
+      "id": "l3",
+      "start": 7.6,
+      "end": 11.8,
+      "text": "Pfeift es hell bei jedem Bremsen? Dann meldet sich oft der Verschleißanzeiger: Die Beläge sind fast runter."
+    },
+    {
+      "id": "l4",
+      "start": 12,
+      "end": 15.4,
+      "text": "Schleift oder kratzt es? Dann reibt Metall auf Metall – das ruiniert die Bremsscheibe."
+    },
+    {
+      "id": "l5",
+      "start": 15.6,
+      "end": 16.8,
+      "text": "Dann sofort in die Werkstatt!"
+    },
+    {
+      "id": "l6",
+      "start": 17,
+      "end": 20,
+      "text": "Schick das jemandem, dessen Bremsen quietschen – und folg mir!"
+    }
+  ],
+  "marks": [
+    {
+      "name": "harmlos",
+      "line": "l1",
+      "word": "harmlos"
+    },
+    {
+      "name": "teuer",
+      "line": "l1",
+      "word": "teuer"
+    },
+    {
+      "name": "regen",
+      "line": "l2",
+      "word": "Regen"
+    },
+    {
+      "name": "flugrost",
+      "line": "l2",
+      "word": "Flugrost"
+    },
+    {
+      "name": "weg",
+      "line": "l2",
+      "word": "weg"
+    },
+    {
+      "name": "pfeift",
+      "line": "l3",
+      "word": "Pfeift"
+    },
+    {
+      "name": "anzeiger",
+      "line": "l3",
+      "word": "Verschleißanzeiger"
+    },
+    {
+      "name": "runter",
+      "line": "l3",
+      "word": "runter"
+    },
+    {
+      "name": "schleift",
+      "line": "l4",
+      "word": "Schleift"
+    },
+    {
+      "name": "metall",
+      "line": "l4",
+      "word": "Metall"
+    },
+    {
+      "name": "ruiniert",
+      "line": "l4",
+      "word": "ruiniert"
+    },
+    {
+      "name": "sofort",
+      "line": "l5",
+      "word": "sofort"
+    },
+    {
+      "name": "schick",
+      "line": "l6",
+      "word": "Schick"
+    },
+    {
+      "name": "folg",
+      "line": "l6",
+      "word": "folg"
+    }
+  ]
+}
