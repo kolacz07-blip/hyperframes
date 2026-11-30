@@ -1,0 +1,110 @@
+{
+  "title": "Motor klackert? Das kann dich ein paar tausend Euro kosten (Teil 1 von 2)",
+  "note": "Zweiteiler für Follower: Teil 1 endet mit einem offenen Ende („Teil 2: Ölstand selbst prüfen“). Drama ab Bild 0. Kosten geprüft: Austauschmotor meist 2.000–6.000 €, auch mehr → „mehrere tausend Euro“.",
+  "duration": 28.7,
+  "lines": [
+    {
+      "id": "l1",
+      "start": 0.05,
+      "end": 3,
+      "text": "Dein Motor klackert? Das kann dich ein paar tausend Euro kosten."
+    },
+    {
+      "id": "l2",
+      "start": 3.2,
+      "end": 6.6,
+      "text": "Oft fehlt Öl. Dann schmiert nichts mehr richtig – Metall reibt auf Metall."
+    },
+    {
+      "id": "l3",
+      "start": 6.8,
+      "end": 9.6,
+      "text": "Leuchtet die rote Ölkanne: sofort anhalten und Motor aus!"
+    },
+    {
+      "id": "l4",
+      "start": 9.8,
+      "end": 13.4,
+      "text": "Sonst kann sich der Motor festfressen. Ein Austauschmotor kostet oft mehrere tausend Euro."
+    },
+    {
+      "id": "l5",
+      "start": 13.6,
+      "end": 17.2,
+      "text": "Wie du in 30 Sekunden selbst prüfst, ob genug Öl drin ist, zeig ich dir in Teil 2."
+    },
+    {
+      "id": "l6",
+      "start": 17.4,
+      "end": 20.6,
+      "text": "Folg mir, damit du's nicht verpasst – und schick das jemandem, der nie Öl checkt!"
+    }
+  ],
+  "marks": [
+    {
+      "name": "klackert",
+      "line": "l1",
+      "word": "klackert"
+    },
+    {
+      "name": "tausend",
+      "line": "l1",
+      "word": "tausend"
+    },
+    {
+      "name": "oel",
+      "line": "l2",
+      "word": "Öl"
+    },
+    {
+      "name": "metall",
+      "line": "l2",
+      "word": "Metall"
+    },
+    {
+      "name": "oelkanne",
+      "line": "l3",
+      "word": "Ölkanne"
+    },
+    {
+      "name": "anhalten",
+      "line": "l3",
+      "word": "anhalten"
+    },
+    {
+      "name": "aus",
+      "line": "l3",
+      "word": "aus"
+    },
+    {
+      "name": "festfressen",
+      "line": "l4",
+      "word": "festfressen"
+    },
+    {
+      "name": "austausch",
+      "line": "l4",
+      "word": "Austauschmotor"
+    },
+    {
+      "name": "pruefst",
+      "line": "l5",
+      "word": "prüfst"
+    },
+    {
+      "name": "teil2",
+      "line": "l5",
+      "word": "Teil"
+    },
+    {
+      "name": "folg",
+      "line": "l6",
+      "word": "Folg"
+    },
+    {
+      "name": "schick",
+      "line": "l6",
+      "word": "schick"
+    }
+  ]
+}

@@ -1,0 +1,392 @@
+{
+  "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+  "offset": 0.3,
+  "tempo": 1.18,
+  "words": [
+    {
+      "text": "Dein",
+      "start": 0.3,
+      "end": 0.497
+    },
+    {
+      "text": "Motor",
+      "start": 0.556,
+      "end": 0.821
+    },
+    {
+      "text": "klackert?",
+      "start": 0.861,
+      "end": 1.382
+    },
+    {
+      "text": "Das",
+      "start": 1.658,
+      "end": 1.805
+    },
+    {
+      "text": "kann",
+      "start": 1.854,
+      "end": 1.953
+    },
+    {
+      "text": "dich",
+      "start": 1.982,
+      "end": 2.091
+    },
+    {
+      "text": "ein",
+      "start": 2.14,
+      "end": 2.199
+    },
+    {
+      "text": "paar",
+      "start": 2.248,
+      "end": 2.396
+    },
+    {
+      "text": "tausend",
+      "start": 2.445,
+      "end": 2.72
+    },
+    {
+      "text": "Euro",
+      "start": 2.789,
+      "end": 3.006
+    },
+    {
+      "text": "kosten.",
+      "start": 3.055,
+      "end": 3.527
+    },
+    {
+      "text": "Oft",
+      "start": 3.675,
+      "end": 3.92
+    },
+    {
+      "text": "fehlt",
+      "start": 3.97,
+      "end": 4.216
+    },
+    {
+      "text": "Öl.",
+      "start": 4.285,
+      "end": 4.639
+    },
+    {
+      "text": "Dann",
+      "start": 4.767,
+      "end": 4.914
+    },
+    {
+      "text": "schmiert",
+      "start": 4.944,
+      "end": 5.209
+    },
+    {
+      "text": "nichts",
+      "start": 5.258,
+      "end": 5.446
+    },
+    {
+      "text": "mehr",
+      "start": 5.485,
+      "end": 5.584
+    },
+    {
+      "text": "richtig",
+      "start": 5.613,
+      "end": 5.977
+    },
+    {
+      "text": "Metall",
+      "start": 6.272,
+      "end": 6.646
+    },
+    {
+      "text": "reibt",
+      "start": 6.715,
+      "end": 6.931
+    },
+    {
+      "text": "auf",
+      "start": 6.971,
+      "end": 7.049
+    },
+    {
+      "text": "Metall.",
+      "start": 7.108,
+      "end": 7.601
+    },
+    {
+      "text": "Leuchtet",
+      "start": 7.975,
+      "end": 8.338
+    },
+    {
+      "text": "die",
+      "start": 8.358,
+      "end": 8.436
+    },
+    {
+      "text": "rote",
+      "start": 8.486,
+      "end": 8.732
+    },
+    {
+      "text": "Ölkanne:",
+      "start": 8.811,
+      "end": 9.371
+    },
+    {
+      "text": "sofort",
+      "start": 9.469,
+      "end": 9.824
+    },
+    {
+      "text": "anhalten",
+      "start": 9.883,
+      "end": 10.297
+    },
+    {
+      "text": "und",
+      "start": 10.346,
+      "end": 10.434
+    },
+    {
+      "text": "Motor",
+      "start": 10.503,
+      "end": 10.779
+    },
+    {
+      "text": "aus!",
+      "start": 10.828,
+      "end": 11.231
+    },
+    {
+      "text": "Sonst",
+      "start": 11.605,
+      "end": 11.959
+    },
+    {
+      "text": "kann",
+      "start": 12.008,
+      "end": 12.126
+    },
+    {
+      "text": "sich",
+      "start": 12.156,
+      "end": 12.264
+    },
+    {
+      "text": "der",
+      "start": 12.303,
+      "end": 12.363
+    },
+    {
+      "text": "Motor",
+      "start": 12.402,
+      "end": 12.658
+    },
+    {
+      "text": "festfressen.",
+      "start": 12.697,
+      "end": 13.425
+    },
+    {
+      "text": "Ein",
+      "start": 13.75,
+      "end": 13.868
+    },
+    {
+      "text": "Austauschmotor",
+      "start": 13.936,
+      "end": 14.664
+    },
+    {
+      "text": "kostet",
+      "start": 14.714,
+      "end": 14.99
+    },
+    {
+      "text": "oft",
+      "start": 15.039,
+      "end": 15.196
+    },
+    {
+      "text": "mehrere",
+      "start": 15.255,
+      "end": 15.609
+    },
+    {
+      "text": "tausend",
+      "start": 15.648,
+      "end": 15.944
+    },
+    {
+      "text": "Euro.",
+      "start": 16.003,
+      "end": 16.495
+    },
+    {
+      "text": "Wie",
+      "start": 16.77,
+      "end": 16.898
+    },
+    {
+      "text": "du",
+      "start": 16.928,
+      "end": 16.997
+    },
+    {
+      "text": "in",
+      "start": 17.046,
+      "end": 17.095
+    },
+    {
+      "text": "30",
+      "start": 17.154,
+      "end": 17.43
+    },
+    {
+      "text": "Sekunden",
+      "start": 17.488,
+      "end": 17.853
+    },
+    {
+      "text": "selbst",
+      "start": 17.892,
+      "end": 18.128
+    },
+    {
+      "text": "prüfst,",
+      "start": 18.177,
+      "end": 18.62
+    },
+    {
+      "text": "ob",
+      "start": 18.719,
+      "end": 18.847
+    },
+    {
+      "text": "genug",
+      "start": 18.896,
+      "end": 19.142
+    },
+    {
+      "text": "Öl",
+      "start": 19.201,
+      "end": 19.329
+    },
+    {
+      "text": "drin",
+      "start": 19.358,
+      "end": 19.535
+    },
+    {
+      "text": "ist,",
+      "start": 19.584,
+      "end": 19.831
+    },
+    {
+      "text": "zeig",
+      "start": 19.958,
+      "end": 20.164
+    },
+    {
+      "text": "ich",
+      "start": 20.204,
+      "end": 20.273
+    },
+    {
+      "text": "dir",
+      "start": 20.303,
+      "end": 20.391
+    },
+    {
+      "text": "in",
+      "start": 20.411,
+      "end": 20.46
+    },
+    {
+      "text": "Teil",
+      "start": 20.519,
+      "end": 20.696
+    },
+    {
+      "text": "2.",
+      "start": 20.755,
+      "end": 21.178
+    },
+    {
+      "text": "Folg",
+      "start": 21.611,
+      "end": 21.837
+    },
+    {
+      "text": "mir,",
+      "start": 21.877,
+      "end": 22.074
+    },
+    {
+      "text": "damit",
+      "start": 22.113,
+      "end": 22.33
+    },
+    {
+      "text": "du's",
+      "start": 22.349,
+      "end": 22.437
+    },
+    {
+      "text": "nicht",
+      "start": 22.477,
+      "end": 22.605
+    },
+    {
+      "text": "verpasst",
+      "start": 22.635,
+      "end": 23.018
+    },
+    {
+      "text": "und",
+      "start": 23.5,
+      "end": 23.608
+    },
+    {
+      "text": "schick",
+      "start": 23.638,
+      "end": 23.805
+    },
+    {
+      "text": "das",
+      "start": 23.854,
+      "end": 23.963
+    },
+    {
+      "text": "jemandem,",
+      "start": 24.022,
+      "end": 24.356
+    },
+    {
+      "text": "der",
+      "start": 24.375,
+      "end": 24.464
+    },
+    {
+      "text": "nie",
+      "start": 24.524,
+      "end": 24.652
+    },
+    {
+      "text": "Öl",
+      "start": 24.71,
+      "end": 24.868
+    },
+    {
+      "text": "checkt!",
+      "start": 24.917,
+      "end": 25.487
+    }
+  ]
+}

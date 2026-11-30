@@ -1,0 +1,3 @@
+GOAL: Teil 1 eines Zweiteilers (Follower-Hebel: offenes Ende). Klackernder Motor → oft Ölmangel → Metall auf Metall; rote Ölkanne = sofort anhalten, Motor aus; sonst kann der Motor festfressen, Austauschmotor kostet mehrere tausend Euro (geprüft: meist 2.000–6.000 €, auch mehr). Teil 2 (Ölstand selbst prüfen) wird angekündigt.
+OUTPUT: HyperFrames, 1080 x 1920 (TikTok 9:16), 30 fps · TIME: 28.7 s (atempo 1.18)
+LOOK: aufgeschnittener Zylinder aus der Zündkerzen-Folge, neu: Ölwanne mit sinkendem Ölstand, Kurbelwelle, Funken an der Zylinderwand, Rauch, Kolben glüht, festgefressen = Stopp mit Ruck. HTML-Armaturenbrett mit roter Ölkanne (blinkt). Karten: Zu wenig Öl / Sofort anhalten / Motor festgefressen / Teil 2: Ölstand prüfen.
