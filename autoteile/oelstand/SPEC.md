@@ -1,0 +1,4 @@
+GOAL: Teil 2 des Zweiteilers (angekündigt in „Motor klackert?“). Ölstand prüfen: eben abstellen, Motor aus, ein paar Minuten warten; Messstab raus, abwischen, ganz rein, wieder raus; Öl zwischen MIN und MAX; darunter: Öl laut Serviceheft in kleinen Schritten nachfüllen, nie über MAX; kein Messstab → Anzeige im Display.
+OUTPUT: HyperFrames, 1080 x 1920 (TikTok 9:16), 30 fps · TIME: 29.0 s (atempo 1.18)
+LOOK: orange Kuppel; Motoroberseite mit gelbem Öldeckel, Messstab mit gelbem Ring (fliegt ab Bild 0 heraus), Lappen, Ölflasche gießt; SVG-Messstab-Ausschnitt links (MIN/MAX, rot „zu wenig!“ → „passt ✓“); Schritt-Chips, Karten, „Schick das weiter!“ + Pfeil, Folg-Karte.
+NOTE: ein eigenes HTML-Kästchen „TEIL 2 von 2“ über dem WebGL-Canvas erzeugte ein verschobenes Loch im Bild → das Abzeichen sitzt jetzt in der Hook-Tafel.

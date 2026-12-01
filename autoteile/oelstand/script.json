@@ -1,0 +1,130 @@
+{
+  "title": "Ölstand prüfen in 30 Sekunden (Teil 2 von 2)",
+  "note": "Teil 2 des Zweiteilers (angekündigt in Teil 1 „Motor klackert?“). Drama ab Bild 0: Messstab kommt raus, Öl unter Minimum, rote Warnung.",
+  "duration": 29,
+  "lines": [
+    {
+      "id": "l1",
+      "start": 0.05,
+      "end": 3.2,
+      "text": "Liegt dein Öl auch unter Minimum? Teil 2: So checkst du's in 30 Sekunden."
+    },
+    {
+      "id": "l2",
+      "start": 3.4,
+      "end": 6.4,
+      "text": "Auto eben abstellen, Motor aus und ein paar Minuten warten."
+    },
+    {
+      "id": "l3",
+      "start": 6.6,
+      "end": 9.6,
+      "text": "Messstab rausziehen, abwischen, ganz reinstecken und nochmal rausziehen."
+    },
+    {
+      "id": "l4",
+      "start": 9.8,
+      "end": 11.8,
+      "text": "Das Öl muss zwischen Min und Max stehen."
+    },
+    {
+      "id": "l5",
+      "start": 12,
+      "end": 15.4,
+      "text": "Darunter? Das Öl aus deinem Serviceheft nachfüllen – in kleinen Schritten, nie über Max."
+    },
+    {
+      "id": "l6",
+      "start": 15.6,
+      "end": 19.4,
+      "text": "Kein Messstab? Dann zeigt's dir dein Auto im Display. Schick das weiter und folg mir!"
+    }
+  ],
+  "marks": [
+    {
+      "name": "minimum",
+      "line": "l1",
+      "word": "Minimum"
+    },
+    {
+      "name": "teil2",
+      "line": "l1",
+      "word": "Teil"
+    },
+    {
+      "name": "eben",
+      "line": "l2",
+      "word": "eben"
+    },
+    {
+      "name": "motoraus",
+      "line": "l2",
+      "word": "aus"
+    },
+    {
+      "name": "warten",
+      "line": "l2",
+      "word": "warten"
+    },
+    {
+      "name": "raus1",
+      "line": "l3",
+      "word": "rausziehen"
+    },
+    {
+      "name": "abwischen",
+      "line": "l3",
+      "word": "abwischen"
+    },
+    {
+      "name": "rein",
+      "line": "l3",
+      "word": "reinstecken"
+    },
+    {
+      "name": "raus2",
+      "line": "l3",
+      "word": "nochmal"
+    },
+    {
+      "name": "zwischen",
+      "line": "l4",
+      "word": "zwischen"
+    },
+    {
+      "name": "darunter",
+      "line": "l5",
+      "word": "Darunter"
+    },
+    {
+      "name": "nachfuellen",
+      "line": "l5",
+      "word": "nachfüllen"
+    },
+    {
+      "name": "nie",
+      "line": "l5",
+      "word": "nie"
+    },
+    {
+      "name": "messstab",
+      "line": "l6",
+      "word": "Messstab"
+    },
+    {
+      "name": "display",
+      "line": "l6",
+      "word": "Display"
+    },
+    {
+      "name": "schick",
+      "line": "l6",
+      "word": "Schick"
+    },
+    {
+      "name": "folg",
+      "line": "l6",
+      "word": "folg"
+    }
+  ]
+}
