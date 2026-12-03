@@ -1,0 +1,115 @@
+{
+  "title": "Lenkrad zittert ab 100 km/h? Das steckt dahinter",
+  "note": "Drama ab Bild 0 (Lenkrad bebt, Rad eiert bei 100 km/h), Problem vieler Fahrer, günstige Lösung, Bitte ums Teilen. Fakten geprüft: Unwucht meist Ursache (80–120 km/h), nur beim Bremsen → Bremsscheiben; Auswuchten ca. 5–10 € pro Rad.",
+  "duration": 27.5,
+  "lines": [
+    {
+      "id": "l1",
+      "start": 0.05,
+      "end": 3,
+      "text": "Dein Lenkrad zittert ab 100 km/h? Das ist kein Zufall."
+    },
+    {
+      "id": "l2",
+      "start": 3.2,
+      "end": 6.8,
+      "text": "Meistens hat ein Vorderrad eine Unwucht – zum Beispiel, weil ein Auswuchtgewicht abgefallen ist."
+    },
+    {
+      "id": "l3",
+      "start": 7,
+      "end": 9.8,
+      "text": "Schon zehn Gramm reichen: Bei Tempo 100 eiert das Rad und rüttelt am Lenkrad."
+    },
+    {
+      "id": "l4",
+      "start": 10,
+      "end": 12.8,
+      "text": "Zittert es nur beim Bremsen? Dann sind's oft die Bremsscheiben."
+    },
+    {
+      "id": "l5",
+      "start": 13,
+      "end": 16.6,
+      "text": "Auswuchten kostet meist nur ein paar Euro pro Rad. Ignorieren ruiniert Reifen und Lager."
+    },
+    {
+      "id": "l6",
+      "start": 16.8,
+      "end": 19.8,
+      "text": "Schick das jemandem, dessen Lenkrad zittert – und folg mir!"
+    }
+  ],
+  "marks": [
+    {
+      "name": "zittert",
+      "line": "l1",
+      "word": "zittert"
+    },
+    {
+      "name": "zufall",
+      "line": "l1",
+      "word": "Zufall"
+    },
+    {
+      "name": "unwucht",
+      "line": "l2",
+      "word": "Unwucht"
+    },
+    {
+      "name": "gewicht",
+      "line": "l2",
+      "word": "Auswuchtgewicht"
+    },
+    {
+      "name": "abgefallen",
+      "line": "l2",
+      "word": "abgefallen"
+    },
+    {
+      "name": "gramm",
+      "line": "l3",
+      "word": "Gramm"
+    },
+    {
+      "name": "eiert",
+      "line": "l3",
+      "word": "eiert"
+    },
+    {
+      "name": "bremsen",
+      "line": "l4",
+      "word": "Bremsen"
+    },
+    {
+      "name": "scheiben",
+      "line": "l4",
+      "word": "Bremsscheiben"
+    },
+    {
+      "name": "auswuchten",
+      "line": "l5",
+      "word": "Auswuchten"
+    },
+    {
+      "name": "euro",
+      "line": "l5",
+      "word": "Euro"
+    },
+    {
+      "name": "ruiniert",
+      "line": "l5",
+      "word": "ruiniert"
+    },
+    {
+      "name": "schick",
+      "line": "l6",
+      "word": "Schick"
+    },
+    {
+      "name": "folg",
+      "line": "l6",
+      "word": "folg"
+    }
+  ]
+}
