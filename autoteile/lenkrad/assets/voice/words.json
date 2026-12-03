@@ -1,0 +1,357 @@
+{
+  "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+  "offset": 0.3,
+  "tempo": 1.18,
+  "words": [
+    {
+      "text": "Dein",
+      "start": 0.3,
+      "end": 0.497
+    },
+    {
+      "text": "Lenkrad",
+      "start": 0.556,
+      "end": 0.94
+    },
+    {
+      "text": "zittert",
+      "start": 0.969,
+      "end": 1.254
+    },
+    {
+      "text": "ab",
+      "start": 1.314,
+      "end": 1.402
+    },
+    {
+      "text": "100",
+      "start": 1.471,
+      "end": 1.747
+    },
+    {
+      "text": "km/h?",
+      "start": 1.815,
+      "end": 2.661
+    },
+    {
+      "text": "Das",
+      "start": 2.986,
+      "end": 3.124
+    },
+    {
+      "text": "ist",
+      "start": 3.173,
+      "end": 3.271
+    },
+    {
+      "text": "kein",
+      "start": 3.311,
+      "end": 3.419
+    },
+    {
+      "text": "Zufall.",
+      "start": 3.478,
+      "end": 3.99
+    },
+    {
+      "text": "Meistens",
+      "start": 4.225,
+      "end": 4.6
+    },
+    {
+      "text": "hat",
+      "start": 4.629,
+      "end": 4.718
+    },
+    {
+      "text": "ein",
+      "start": 4.757,
+      "end": 4.826
+    },
+    {
+      "text": "Vorderrad",
+      "start": 4.895,
+      "end": 5.328
+    },
+    {
+      "text": "eine",
+      "start": 5.367,
+      "end": 5.475
+    },
+    {
+      "text": "Unwucht",
+      "start": 5.544,
+      "end": 5.947
+    },
+    {
+      "text": "zum",
+      "start": 6.184,
+      "end": 6.312
+    },
+    {
+      "text": "Beispiel,",
+      "start": 6.342,
+      "end": 6.695
+    },
+    {
+      "text": "weil",
+      "start": 6.715,
+      "end": 6.833
+    },
+    {
+      "text": "ein",
+      "start": 6.882,
+      "end": 6.951
+    },
+    {
+      "text": "Auswuchtgewicht",
+      "start": 7,
+      "end": 7.65
+    },
+    {
+      "text": "abgefallen",
+      "start": 7.689,
+      "end": 8.152
+    },
+    {
+      "text": "ist.",
+      "start": 8.21,
+      "end": 8.515
+    },
+    {
+      "text": "Schon",
+      "start": 8.84,
+      "end": 9.017
+    },
+    {
+      "text": "zehn",
+      "start": 9.086,
+      "end": 9.283
+    },
+    {
+      "text": "Gramm",
+      "start": 9.342,
+      "end": 9.539
+    },
+    {
+      "text": "reichen:",
+      "start": 9.608,
+      "end": 10.06
+    },
+    {
+      "text": "Bei",
+      "start": 10.188,
+      "end": 10.316
+    },
+    {
+      "text": "Tempo",
+      "start": 10.365,
+      "end": 10.651
+    },
+    {
+      "text": "100",
+      "start": 10.709,
+      "end": 11.005
+    },
+    {
+      "text": "eiert",
+      "start": 11.084,
+      "end": 11.31
+    },
+    {
+      "text": "das",
+      "start": 11.33,
+      "end": 11.437
+    },
+    {
+      "text": "Rad",
+      "start": 11.516,
+      "end": 11.714
+    },
+    {
+      "text": "und",
+      "start": 11.772,
+      "end": 11.841
+    },
+    {
+      "text": "rüttelt",
+      "start": 11.9,
+      "end": 12.156
+    },
+    {
+      "text": "am",
+      "start": 12.205,
+      "end": 12.275
+    },
+    {
+      "text": "Lenkrad.",
+      "start": 12.324,
+      "end": 12.875
+    },
+    {
+      "text": "Zittert",
+      "start": 13.248,
+      "end": 13.544
+    },
+    {
+      "text": "es",
+      "start": 13.593,
+      "end": 13.652
+    },
+    {
+      "text": "nur",
+      "start": 13.711,
+      "end": 13.829
+    },
+    {
+      "text": "beim",
+      "start": 13.858,
+      "end": 13.976
+    },
+    {
+      "text": "Bremsen?",
+      "start": 14.016,
+      "end": 14.469
+    },
+    {
+      "text": "Dann",
+      "start": 14.793,
+      "end": 14.96
+    },
+    {
+      "text": "sind's",
+      "start": 15,
+      "end": 15.167
+    },
+    {
+      "text": "oft",
+      "start": 15.216,
+      "end": 15.374
+    },
+    {
+      "text": "die",
+      "start": 15.393,
+      "end": 15.453
+    },
+    {
+      "text": "Bremsscheiben.",
+      "start": 15.492,
+      "end": 16.21
+    },
+    {
+      "text": "Auswuchten",
+      "start": 16.486,
+      "end": 17.026
+    },
+    {
+      "text": "kostet",
+      "start": 17.066,
+      "end": 17.352
+    },
+    {
+      "text": "meist",
+      "start": 17.41,
+      "end": 17.636
+    },
+    {
+      "text": "nur",
+      "start": 17.686,
+      "end": 17.784
+    },
+    {
+      "text": "ein",
+      "start": 17.814,
+      "end": 17.883
+    },
+    {
+      "text": "paar",
+      "start": 17.932,
+      "end": 18.119
+    },
+    {
+      "text": "Euro",
+      "start": 18.168,
+      "end": 18.364
+    },
+    {
+      "text": "pro",
+      "start": 18.414,
+      "end": 18.522
+    },
+    {
+      "text": "Rad.",
+      "start": 18.581,
+      "end": 18.945
+    },
+    {
+      "text": "Ignorieren",
+      "start": 19.27,
+      "end": 19.792
+    },
+    {
+      "text": "ruiniert",
+      "start": 19.831,
+      "end": 20.195
+    },
+    {
+      "text": "Reifen",
+      "start": 20.254,
+      "end": 20.53
+    },
+    {
+      "text": "und",
+      "start": 20.579,
+      "end": 20.647
+    },
+    {
+      "text": "Lager.",
+      "start": 20.707,
+      "end": 21.188
+    },
+    {
+      "text": "Schick",
+      "start": 21.464,
+      "end": 21.661
+    },
+    {
+      "text": "das",
+      "start": 21.73,
+      "end": 21.838
+    },
+    {
+      "text": "jemandem,",
+      "start": 21.897,
+      "end": 22.261
+    },
+    {
+      "text": "dessen",
+      "start": 22.281,
+      "end": 22.477
+    },
+    {
+      "text": "Lenkrad",
+      "start": 22.517,
+      "end": 22.831
+    },
+    {
+      "text": "zittert",
+      "start": 22.861,
+      "end": 23.186
+    },
+    {
+      "text": "und",
+      "start": 23.373,
+      "end": 23.481
+    },
+    {
+      "text": "folg",
+      "start": 23.52,
+      "end": 23.727
+    },
+    {
+      "text": "mir!",
+      "start": 23.766,
+      "end": 24.268
+    }
+  ]
+}

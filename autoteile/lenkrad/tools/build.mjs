@@ -165,7 +165,14 @@ writeFileSync(worldPath, next);
 // ---- audio cues in index.html (mirror the derived times in world.html)
 const cueList = [];
 cueList.push(["sfx-hook", "assets/sfx/impact-bass-2.mp3", 0.02, 1.5, 0.55, 13]);
-cueList.push(["sfx-rumble-1", "assets/audio/hum.mp3", 0.0, Math.min(5, L.l1.end + 0.6), 0.6, 14]);
+cueList.push([
+  "sfx-rumble-1",
+  "assets/audio/hum.mp3",
+  0.0,
+  Math.min(5, lineTimes.l1.end + 0.6),
+  0.6,
+  14,
+]);
 cueList.push(["sfx-drop", "assets/sfx/click.mp3", marks.abgefallen - 0.05, 0.3, 0.9, 15]);
 cueList.push(["sfx-rumble-2", "assets/audio/hum.mp3", marks.eiert - 0.2, 3.0, 0.5, 14]);
 cueList.push(["sfx-fix", "assets/sfx/pop.mp3", marks.auswuchten - 0.05, 0.7, 0.6, 15]);

@@ -388,11 +388,40 @@
     }
     #arrow {
       position: absolute;
-      left: 905px;
-      top: 1000px;
+      left: 900px;
+      top: 1380px;
       width: 150px;
       height: 150px;
       opacity: 0;
+    }
+    #steerwrap {
+      position: absolute;
+      left: 190px;
+      top: 660px;
+      width: 700px;
+      height: 560px;
+    }
+    #steer {
+      position: absolute;
+      left: 75px;
+      top: 0;
+      width: 550px;
+      height: 550px;
+    }
+    #speed {
+      position: absolute;
+      right: -40px;
+      top: -40px;
+      background: #1f1a24;
+      color: #ffffff;
+      font-family: "Montserrat", sans-serif;
+      font-weight: 900;
+      font-size: 56px;
+      padding: 12px 22px 16px;
+      border: 6px solid #ff7b6b;
+    }
+    .tag .gr {
+      color: #6fe39a;
     }
     /* ---------- the parts selector strip */
     #strip-wrap {
@@ -574,18 +603,23 @@
     <canvas id="world-canvas" width="1080" height="1920"></canvas>
     <div id="world-iris"></div>
 
-    <div id="dash">
-      <div id="tacho"><div id="tacho-needle"></div><div id="tacho-hub"></div><span id="tacho-lbl">x1000/min</span></div>
-      <svg id="eng-lamp" viewBox="0 0 120 80" aria-hidden="true">
-        <path d="M18 30 h14 v-10 h30 v10 h18 l10 -8 h12 v40 h-12 l-10 -8 h-8 v10 h-40 v-10 h-14 z M30 20 h-14 M4 40 h14" fill="none" stroke="#ffb02e" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+    <div id="steerwrap">
+      <svg id="steer" viewBox="0 0 400 400" aria-hidden="true">
+        <circle cx="200" cy="200" r="170" fill="none" stroke="#1f1a24" stroke-width="56" />
+        <circle cx="200" cy="200" r="170" fill="none" stroke="#3d3a43" stroke-width="40" />
+        <path d="M60 220 L150 215 L170 260 L230 260 L250 215 L340 220" fill="none" stroke="#3d3a43" stroke-width="40" stroke-linejoin="round" />
+        <path d="M200 260 L200 360" stroke="#3d3a43" stroke-width="40" />
+        <circle cx="200" cy="225" r="55" fill="#1f1a24" />
+        <circle cx="200" cy="225" r="20" fill="#ffd24a" />
       </svg>
+      <div id="speed">100 km/h</div>
     </div>
-    <div class="tag" id="tag-fehler">Fehler im <span class="am">Motor</span> oder <span class="am">Abgas</span></div>
-    <div id="chips"><span class="chip" id="chip-1"><b>1</b>Lambdasonde</span><span class="chip" id="chip-2"><b>2</b>Zündspule</span><span class="chip" id="chip-3"><b>3</b>Zündkerze</span></div>
-    <div class="tag" id="tag-dauer"><span class="am">leuchtet</span> → bald Werkstatt</div>
-    <div class="tag" id="tag-blink"><span class="rd">blinkt</span> → Gas weg!</div>
-    <div class="tag" id="tag-speicher">Fehlerspeicher <span class="am">auslesen</span></div>
-    <div class="tag" id="tag-komm">Was leuchtet <span class="am">bei dir?</span></div>
+    <div class="tag" id="tag-unwucht">Rad hat <span class="am">Unwucht</span></div>
+    <div class="tag" id="tag-gewicht">Auswuchtgewicht <span class="rd">weg</span></div>
+    <div class="tag" id="tag-gramm"><span class="am">10 g</span> reichen schon</div>
+    <div class="tag" id="tag-bremse" style="font-size: 48px">Nur beim Bremsen? → <span class="am">Bremsscheiben</span></div>
+    <div class="tag" id="tag-fix" style="font-size: 52px"><span class="gr">Auswuchten:</span> ca. 5–10 € pro Rad</div>
+    <div class="tag" id="tag-share">Schick das <span class="am">weiter!</span></div>
     <svg id="arrow" viewBox="0 0 150 150" aria-hidden="true">
       <path d="M20 20 L100 100 M100 40 L100 100 L40 100" fill="none" stroke="#1f1a24" stroke-width="34" stroke-linecap="round" stroke-linejoin="round" />
       <path d="M20 20 L100 100 M100 40 L100 100 L40 100" fill="none" stroke="#ffd24a" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" />
@@ -593,7 +627,7 @@
     <div id="follow-hint"><span id="fh-plus">+</span><span id="fh-text">Folg – <span class="accent">du bestimmst, was kommt</span></span></div>
 
     <div class="plate-wrap" id="plate-hook" style="top: 230px">
-      <span class="plate">Diese Lampe<br /><span class="accent">leuchtet?</span></span>
+      <span class="plate">Lenkrad<br /><span class="accent">zittert?</span></span>
     </div>
     <div class="plate-wrap" id="plate-werkstatt" style="top: 300px">
       <span class="plate">Ab in die<br /><span class="accent">Werkstatt!</span></span>
@@ -645,7 +679,7 @@
   <script>
     (function () {
       /*TIMING*/ const LINES = {"l1":{"start":0.3,"end":3.99},"l2":{"start":4.225,"end":8.515},"l3":{"start":8.84,"end":12.875},"l4":{"start":13.248,"end":16.21},"l5":{"start":16.486,"end":21.188},"l6":{"start":21.464,"end":24.268}}; const M = {"zittert":0.969,"zufall":3.478,"unwucht":5.544,"gewicht":7,"abgefallen":7.689,"gramm":9.342,"eiert":11.084,"bremsen":14.016,"scheiben":15.492,"auswuchten":16.486,"euro":18.168,"ruiniert":19.831,"schick":21.464,"folg":23.52}; /*END TIMING*/
-      const DUR = 28.6;
+      const DUR = 27.5;
       const T = THREE;
       // ---------- helpers (deterministic)
       const clamp01 = (x) => Math.max(0, Math.min(1, x));
@@ -1028,56 +1062,83 @@
 
       // camera offsets from the car (world space), one per beat
       const camKeys = [
-        { t: 0, p: [-4.2, 1.3, -8.0], l: [0, 0.7, 0] }, // frame 0: the car comes at us, lamp on
-        { t: LINES.l1.end, p: [-5.0, 1.6, -7.0], l: [0, 0.7, 0], e: "lin" },
-        { t: LINES.l2.start + 0.6, p: [-6.8, 2.2, -0.5], l: [0, 0.8, -0.3], e: "io" },
-        { t: LINES.l3.start + 0.6, p: [-3.2, 6.5, -5.5], l: [0, 0.4, -1.0], e: "io" },
-        { t: LINES.l4.start + 0.6, p: [-2.6, 1.5, -9.0], l: [0, 0.8, 0], e: "io" },
-        { t: M.gas + 0.4, p: [-5.5, 2.0, -6.0], l: [0, 0.7, 0], e: "io" },
-        { t: LINES.l5.start + 0.6, p: [2.4, 2.6, 8.5], l: [0, 0.9, -3.0], e: "io" },
+        { t: 0, p: [-2.6, 0.7, -3.4], l: [-0.86, 0.4, -1.35] }, // frame 0: the front wheel wobbling at speed
+        { t: LINES.l1.end, p: [-2.8, 0.8, -3.8], l: [-0.86, 0.4, -1.35], e: "lin" },
+        { t: LINES.l2.start + 0.5, p: [-3.3, 0.8, -2.2], l: [-0.86, 0.45, -1.35], e: "io" },
+        { t: LINES.l3.end, p: [-3.4, 0.85, -2.3], l: [-0.86, 0.45, -1.35], e: "lin" },
+        { t: LINES.l4.start + 0.5, p: [-3.6, 1.0, -5.5], l: [-0.4, 0.5, -1.0], e: "io" },
+        { t: LINES.l5.start + 0.5, p: [-6.2, 2.2, 0.8], l: [0, 0.7, 0], e: "io" },
+        { t: LINES.l6.start + 0.5, p: [2.4, 2.6, 8.5], l: [0, 0.9, -3.0], e: "io" },
         { t: DUR, p: [2.8, 3.0, 9.5], l: [0, 0.9, -3.0], e: "lin" },
       ];
-      // the car: steady, then "Gas weg" (slower)
-      const V0 = 15, V1 = 8;
+      // the car cruises at "100", brakes in l4, smooth again after balancing (l5)
+      const V0 = 27;
       function carAt(t) {
-        const k0 = M.gas - 0.1, k1 = M.gas + 1.4;
-        let d;
-        if (t < k0) d = V0 * t;
-        else if (t < k1) { const u = t - k0, T = k1 - k0; d = V0 * k0 + V0 * u - ((V0 - V1) / (2 * T)) * u * u; }
-        else d = V0 * k0 + ((V0 + V1) / 2) * (k1 - k0) + V1 * (t - k1);
-        return { x: 1.8, z: 140 - d, dist: d };
+        const b0 = M.bremsen - 0.2, b1 = M.bremsen + 1.6;
+        let d = V0 * t;
+        if (t > b0) { const u = Math.min(t, b1) - b0; d = V0 * b0 + V0 * u - 4 * u * u + (t > b1 ? (V0 - 8 * (b1 - b0)) * (t - b1) : 0); }
+        return { x: 1.8, z: 300 - d, dist: d };
       }
-      const lampEl = document.getElementById("eng-lamp");
-      const needle = document.getElementById("tacho-needle");
+      // wobble of the unbalanced front wheel (0..1)
+      function wobbleAt(t) {
+        if (t < LINES.l4.start) return 1;
+        if (t < LINES.l5.start) return 0.25; // "only when braking": different shake
+        return 1 - ramp(M.auswuchten, M.auswuchten + 0.6, t);
+      }
+      const braking = (t) => t > M.bremsen - 0.2 && t < M.bremsen + 1.6;
+      // the balancing weight: sits on the rim, flies off on "abgefallen", a new one clicks on in l5
+      const weight = new T.Mesh(new T.BoxGeometry(0.06, 0.1, 0.16), new T.MeshLambertMaterial({ color: "#ffd24a" }));
+      road.add(weight);
+      const steer = document.getElementById("steer");
+      const speedEl = document.getElementById("speed");
       function render(t) {
         nowT = t;
         iris.style.opacity = "0";
         document.querySelectorAll("#root .lbl").forEach((el) => (el.style.visibility = "hidden"));
         roadRings.forEach((m) => (m.visible = false));
         const s = carAt(t);
-        car.position.set(s.x, Math.sin(s.dist * 1.7) * 0.012, s.z);
-        car.rotation.set(t > M.gas - 0.1 && t < M.gas + 1.4 ? -0.02 : 0, 0, 0);
+        const wob = wobbleAt(t);
         const roll = -s.dist / 0.37;
-        wheels.forEach((w) => {
-          w.rotation.y = w.position.x > 0 ? Math.PI : 0;
+        car.position.set(s.x, Math.sin(s.dist * 1.7) * 0.012 + Math.sin(roll * 1.0) * 0.015 * wob, s.z);
+        car.rotation.set(braking(t) ? -0.03 : 0, Math.sin(roll) * 0.006 * wob, 0);
+        wheels.forEach((w, i) => {
+          w.rotation.order = "YZX";
+          const front = i < 2;
+          w.rotation.y = (w.position.x > 0 ? Math.PI : 0) + (front && i === 0 ? Math.sin(roll) * 0.07 * wob : 0);
+          w.rotation.z = front && i === 0 ? Math.cos(roll) * 0.06 * wob : 0;
           w.rotation.x = w.position.x > 0 ? -roll : roll;
         });
         hazards.forEach((h) => (h.visible = false));
         skids.forEach((m) => (m.visible = false));
         puffs.forEach((p) => (p.m.visible = false));
+        // balancing weight on the front-left rim
+        car.updateMatrixWorld(true);
+        const fl = wheels[0];
+        const fall = ramp(M.abgefallen - 0.1, M.abgefallen + 0.7, t);
+        const back = t > M.auswuchten - 0.05;
+        weight.visible = (t < M.abgefallen + 0.7 && t > LINES.l2.start) || back;
+        if (weight.visible) {
+          const a = roll;
+          const local = new T.Vector3(-0.15, Math.cos(a) * 0.24, Math.sin(a) * 0.24);
+          const wp = fl.localToWorld(local.clone());
+          if (!back && fall > 0) { wp.x -= fall * 1.2; wp.y += fall * 0.6 - fall * fall * 1.4; wp.z += fall * 2.5; }
+          weight.position.copy(wp);
+          weight.scale.setScalar(back ? 1.4 : 1);
+        }
         const c = sample(camKeys, t);
-        camera.position.set(s.x + c.p[0], c.p[1], s.z + c.p[2]);
+        const shake = wob * 0.02 * (t < LINES.l4.start ? 1 : 0) + (braking(t) && t < LINES.l5.start ? 0.015 : 0);
+        camera.position.set(s.x + c.p[0] + Math.sin(t * 63) * shake, c.p[1] + Math.sin(t * 51) * shake, s.z + c.p[2]);
         camera.lookAt(s.x + c.l[0], c.l[1], s.z + c.l[2]);
         camera.updateMatrixWorld();
         renderer.render(road, camera);
-        // dashboard: the engine lamp is on the whole time, it blinks after "Blinkt"
-        const blinking = t > M.blinkt - 0.05 && t < LINES.l5.start;
-        const on = blinking ? Math.floor((t - M.blinkt) * 2) % 2 === 0 : true;
-        lampEl.style.opacity = on ? "1" : "0.18";
-        const rpm = t < M.gas ? 2.6 + 0.2 * Math.sin(t * 3) : 1.4;
-        needle.style.transform = `rotate(${(-120 + rpm * 30).toFixed(1)}deg)`;
+        // the steering wheel overlay shakes with the wobble (or with braking)
+        const sw = (t < LINES.l4.start ? wob : braking(t) ? 0.8 : wob * (t < LINES.l5.start ? 0.2 : 1));
+        const ang = Math.sin(t * 38) * 7 * sw + Math.sin(t * 23) * 3 * sw;
+        const dx = Math.sin(t * 47) * 10 * sw;
+        steer.style.transform = `translate(${dx.toFixed(1)}px, ${(Math.sin(t * 31) * 5 * sw).toFixed(1)}px) rotate(${ang.toFixed(1)}deg)`;
+        const kmh = braking(t) && t < LINES.l5.start ? Math.round(100 - 60 * ramp(M.bremsen - 0.2, M.bremsen + 1.6, t)) : 100;
+        speedEl.textContent = kmh + " km/h";
       }
-
       // =========================================================
       // TIMELINE
       // =========================================================
@@ -1091,33 +1152,31 @@
         tl.fromTo("#" + id + " .txt", { scale: 0.6 }, { scale: 1, duration: 0.3, ease: "back.out(2)" }, a);
         tl.to("#" + id, { opacity: 0, duration: 0.15, ease: "power2.in" }, b - 0.15);
       }
-      // dashboard on screen from frame 0; it shakes in on the hook
-      tl.fromTo("#dash", { scale: 1.08 }, { scale: 1, duration: 0.35, ease: "back.out(2)" }, 0);
-      tl.fromTo("#eng-lamp", { scale: 0.6 }, { scale: 1, duration: 0.4, ease: "back.out(3)", transformOrigin: "50% 50%" }, 0.05);
-      tl.to("#dash", { opacity: 0, y: -40, duration: 0.25 }, LINES.l5.start + 0.6);
-      tl.set("#dash", { visibility: "hidden" }, LINES.l5.start + 0.9);
       function tag(id, a, b) {
         tl.fromTo(id, { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, a);
         tl.to(id, { opacity: 0, duration: 0.15 }, b - 0.15);
         tl.set(id, { visibility: "hidden" }, b);
       }
-      tag("#tag-fehler", M.motor - 0.1, LINES.l3.start);
-      ["#chip-1", "#chip-2", "#chip-3"].forEach((id, k) => tl.fromTo(id, { opacity: 0, y: 30, scale: 0.7 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(2)" }, [M.lambda, M.spule, M.kerze][k] - 0.05));
-      tl.to("#chips", { opacity: 0, duration: 0.15 }, LINES.l4.start - 0.1);
-      tl.set("#chips", { visibility: "hidden" }, LINES.l4.start + 0.05);
-      tag("#tag-dauer", M.dauerhaft - 0.1, M.blinkt - 0.05);
-      tag("#tag-blink", M.blinkt - 0.05, LINES.l5.start);
-      tag("#tag-speicher", M.fehlerspeicher - 0.1, M.leuchtet2 - 0.1);
-      tag("#tag-komm", M.leuchtet2 - 0.1, tFollow);
-      tl.fromTo("#arrow", { opacity: 0, x: -40, y: -40 }, { opacity: 1, x: 0, y: 0, duration: 0.3 }, M.kommentare - 0.05);
-      tl.to("#arrow", { x: 18, y: 18, duration: 0.25, ease: "sine.inOut", yoyo: true, repeat: 1 }, M.kommentare + 0.3);
+      // the steering wheel fills the frame in the hook, then shrinks away; back briefly while braking
+      tl.fromTo("#steerwrap", { opacity: 1, scale: 1 }, { opacity: 1, scale: 1, duration: 0.01 }, 0);
+      tl.to("#steerwrap", { opacity: 0, scale: 0.7, duration: 0.25, ease: "power2.in" }, LINES.l2.start - 0.15);
+      tl.to("#steerwrap", { opacity: 1, scale: 0.75, duration: 0.25 }, M.bremsen - 0.2);
+      tl.to("#steerwrap", { opacity: 0, duration: 0.2 }, LINES.l5.start - 0.1);
+      tl.set("#steerwrap", { visibility: "hidden" }, LINES.l5.start + 0.1);
+      tag("#tag-unwucht", M.unwucht - 0.1, M.gewicht - 0.05);
+      tag("#tag-gewicht", M.gewicht - 0.05, LINES.l3.start - 0.05);
+      tag("#tag-gramm", M.gramm - 0.2, LINES.l4.start - 0.1);
+      tag("#tag-bremse", M.scheiben - 0.3, LINES.l5.start - 0.1);
+      tag("#tag-fix", M.auswuchten - 0.05, LINES.l6.start - 0.1);
+      tag("#tag-share", M.schick - 0.05, tFollow);
+      tl.fromTo("#arrow", { opacity: 0, x: -40, y: -40 }, { opacity: 1, x: 0, y: 0, duration: 0.3 }, M.schick + 0.1);
+      tl.to("#arrow", { x: 18, y: 18, duration: 0.25, ease: "sine.inOut", yoyo: true, repeat: 3 }, M.schick + 0.45);
       tl.to("#arrow", { opacity: 0, duration: 0.15 }, tFollow);
-
       // hook plate: on screen from frame 0
       tl.fromTo("#plate-hook", { opacity: 1 }, { opacity: 1, duration: 0.01 }, 0);
       tl.fromTo("#plate-hook .plate", { scale: 1.12 }, { scale: 1, duration: 0.35, ease: "back.out(2)" }, 0);
-      tl.to("#plate-hook", { opacity: 0, y: -40, duration: 0.2, ease: "power2.in" }, M.steuergeraet - 0.3);
-      tl.set("#plate-hook", { visibility: "hidden" }, M.steuergeraet - 0.1);
+      tl.to("#plate-hook", { opacity: 0, y: -40, duration: 0.2, ease: "power2.in" }, LINES.l1.end + 0.1);
+      tl.set("#plate-hook", { visibility: "hidden" }, LINES.l1.end + 0.3);
 
       // follow card
       tl.fromTo("#follow", { opacity: 0 }, { opacity: 1, duration: 0.2 }, tFollow);
