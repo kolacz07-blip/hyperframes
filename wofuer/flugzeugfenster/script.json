@@ -1,0 +1,52 @@
+{
+  "title": "Wofür ist das? #1 – das Loch im Flugzeugfenster",
+  "note": "Serie 'Wofür ist das?', Kino-Look, 9:16. Zeiten geschätzt bis zur Sprecherspur.",
+  "duration": 22,
+  "lines": [
+    {
+      "id": "l1",
+      "start": 0.3,
+      "end": 4.2,
+      "text": "Siehst du dieses winzige Loch im Flugzeugfenster? Ist das gefährlich?"
+    },
+    { "id": "l2", "start": 4.5, "end": 6.3, "text": "Keine Sorge – das Loch muss da sein." },
+    {
+      "id": "l3",
+      "start": 6.6,
+      "end": 10.0,
+      "text": "Das Fenster hat drei Scheiben. Das Loch sitzt in der mittleren."
+    },
+    {
+      "id": "l4",
+      "start": 10.3,
+      "end": 14.6,
+      "text": "So trägt die äußere Scheibe den ganzen Druck – die mittlere ist die Reserve."
+    },
+    {
+      "id": "l5",
+      "start": 14.9,
+      "end": 17.9,
+      "text": "Und es lässt Feuchtigkeit raus, damit das Fenster nicht beschlägt."
+    },
+    {
+      "id": "l6",
+      "start": 18.2,
+      "end": 20.6,
+      "text": "Wusstest du das? Folg mir für mehr Dinge, die keiner weiß."
+    }
+  ],
+  "marks": [
+    { "name": "loch", "line": "l1", "word": "Loch" },
+    { "name": "gefaehrlich", "line": "l1", "word": "gefährlich" },
+    { "name": "sorge", "line": "l2", "word": "Sorge" },
+    { "name": "drei", "line": "l3", "word": "drei" },
+    { "name": "mittleren", "line": "l3", "word": "mittleren" },
+    { "name": "aeussere", "line": "l4", "word": "äußere" },
+    { "name": "druck", "line": "l4", "word": "Druck" },
+    { "name": "reserve", "line": "l4", "word": "Reserve" },
+    { "name": "feuchtigkeit", "line": "l5", "word": "Feuchtigkeit" },
+    { "name": "beschlaegt", "line": "l5", "word": "beschlägt" },
+    { "name": "wusstest", "line": "l6", "word": "Wusstest" },
+    { "name": "folg", "line": "l6", "word": "Folg" }
+  ]
+}
