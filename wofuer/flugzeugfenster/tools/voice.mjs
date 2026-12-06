@@ -17,6 +17,7 @@ const voiceId = args.includes("--voice")
   ? args[args.indexOf("--voice") + 1]
   : "JBFqnCBsd6RMkjVDRZzb";
 const OFFSET = 0.3; // the voice starts this far into the film
+const TEMPO = 1.12; // played a little faster than delivered: TikTok pace, pitch kept
 const script = JSON.parse(readFileSync(join(root, "script.json"), "utf8"));
 
 // one call for the whole script keeps the delivery natural; a blank line between
@@ -70,12 +71,12 @@ const spoken = words
   .filter((w) => w.text !== "–")
   .map((w) => ({
     text: w.text,
-    start: +(w.start + OFFSET).toFixed(3),
-    end: +(w.end + OFFSET).toFixed(3),
+    start: +(w.start / TEMPO + OFFSET).toFixed(3),
+    end: +(w.end / TEMPO + OFFSET).toFixed(3),
   }));
 writeFileSync(
   join(root, "assets/voice/words.json"),
-  JSON.stringify({ voice_id: voiceId, offset: OFFSET, words: spoken }, null, 2),
+  JSON.stringify({ voice_id: voiceId, offset: OFFSET, tempo: TEMPO, words: spoken }, null, 2),
 );
 
 // loudness-normalise the voice to sit around -16 LUFS with -1.5 dBTP headroom
@@ -88,7 +89,7 @@ execFileSync("ffmpeg", [
   "-i",
   raw,
   "-af",
-  "loudnorm=I=-16:TP=-1.5:LRA=9",
+  `atempo=${TEMPO},loudnorm=I=-16:TP=-1.5:LRA=9`,
   "-ar",
   "44100",
   "-ac",

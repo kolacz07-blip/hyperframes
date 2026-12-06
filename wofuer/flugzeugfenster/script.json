@@ -1,7 +1,7 @@
 {
   "title": "Wofür ist das? #1 – das Loch im Flugzeugfenster",
   "note": "Serie 'Wofür ist das?', Kino-Look, 9:16. Zeiten geschätzt bis zur Sprecherspur.",
-  "duration": 22,
+  "duration": 25.1,
   "lines": [
     {
       "id": "l1",
@@ -9,11 +9,16 @@
       "end": 4.2,
       "text": "Siehst du dieses winzige Loch im Flugzeugfenster? Ist das gefährlich?"
     },
-    { "id": "l2", "start": 4.5, "end": 6.3, "text": "Keine Sorge – das Loch muss da sein." },
+    {
+      "id": "l2",
+      "start": 4.5,
+      "end": 6.3,
+      "text": "Keine Sorge – das Loch muss da sein."
+    },
     {
       "id": "l3",
       "start": 6.6,
-      "end": 10.0,
+      "end": 10,
       "text": "Das Fenster hat drei Scheiben. Das Loch sitzt in der mittleren."
     },
     {
@@ -36,17 +41,65 @@
     }
   ],
   "marks": [
-    { "name": "loch", "line": "l1", "word": "Loch" },
-    { "name": "gefaehrlich", "line": "l1", "word": "gefährlich" },
-    { "name": "sorge", "line": "l2", "word": "Sorge" },
-    { "name": "drei", "line": "l3", "word": "drei" },
-    { "name": "mittleren", "line": "l3", "word": "mittleren" },
-    { "name": "aeussere", "line": "l4", "word": "äußere" },
-    { "name": "druck", "line": "l4", "word": "Druck" },
-    { "name": "reserve", "line": "l4", "word": "Reserve" },
-    { "name": "feuchtigkeit", "line": "l5", "word": "Feuchtigkeit" },
-    { "name": "beschlaegt", "line": "l5", "word": "beschlägt" },
-    { "name": "wusstest", "line": "l6", "word": "Wusstest" },
-    { "name": "folg", "line": "l6", "word": "Folg" }
+    {
+      "name": "loch",
+      "line": "l1",
+      "word": "Loch"
+    },
+    {
+      "name": "gefaehrlich",
+      "line": "l1",
+      "word": "gefährlich"
+    },
+    {
+      "name": "sorge",
+      "line": "l2",
+      "word": "Sorge"
+    },
+    {
+      "name": "drei",
+      "line": "l3",
+      "word": "drei"
+    },
+    {
+      "name": "mittleren",
+      "line": "l3",
+      "word": "mittleren"
+    },
+    {
+      "name": "aeussere",
+      "line": "l4",
+      "word": "äußere"
+    },
+    {
+      "name": "druck",
+      "line": "l4",
+      "word": "Druck"
+    },
+    {
+      "name": "reserve",
+      "line": "l4",
+      "word": "Reserve"
+    },
+    {
+      "name": "feuchtigkeit",
+      "line": "l5",
+      "word": "Feuchtigkeit"
+    },
+    {
+      "name": "beschlaegt",
+      "line": "l5",
+      "word": "beschlägt"
+    },
+    {
+      "name": "wusstest",
+      "line": "l6",
+      "word": "Wusstest"
+    },
+    {
+      "name": "folg",
+      "line": "l6",
+      "word": "Folg"
+    }
   ]
 }
