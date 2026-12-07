@@ -1,0 +1,63 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .cap {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 560px;
+      padding: 0 150px;
+      text-align: center;
+      overflow: visible;
+    }
+    .cap-inner {
+      display: inline-block;
+      color: #ffffff;
+      font-family: "Inter", sans-serif;
+      font-weight: 900;
+      font-size: 84px;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      text-shadow: 0 4px 22px rgba(0, 0, 0, 0.95), 0 0 6px rgba(0, 0, 0, 0.8);
+    }
+    .w {
+      display: inline-block;
+    }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920" data-layout-allow-caption-zone>
+    <div id="cap-g0" class="clip cap" data-start="0.22" data-duration="0.78" data-track-index="1"><span class="cap-inner"><span class="w" id="cap-w0-0" data-t="0.3">Warum</span> <span class="w" id="cap-w0-1" data-t="0.704">hat</span> <span class="w" id="cap-w0-2" data-t="0.829">dieser</span></span></div>
+    <div id="cap-g1" class="clip cap" data-start="1.00" data-duration="1.73" data-track-index="1"><span class="cap-inner"><span class="w" id="cap-w1-0" data-t="1.078">Kugelschreiber-Deckel</span> <span class="w" id="cap-w1-1" data-t="1.938">ein</span> <span class="w" id="cap-w1-2" data-t="2.072">Loch?</span></span></div>
+    <div id="cap-g2" class="clip cap" data-start="2.73" data-duration="0.67" data-track-index="1"><span class="cap-inner"><span class="w" id="cap-w2-0" data-t="2.809">Falls</span> <span class="w" id="cap-w2-1" data-t="3.109">ihn</span> <span class="w" id="cap-w2-2" data-t="3.223">jemand</span></span></div>
+    <div id="cap-g3" class="clip cap" data-start="3.40" data-duration="1.16" data-track-index="1"><span class="cap-inner"><span class="w" id="cap-w3-0" data-t="3.482">verschluckt,</span> <span class="w" id="cap-w3-1" data-t="4.136">kommt</span> <span class="w" id="cap-w3-2" data-t="4.405">durchs</span></span></div>
+    <div id="cap-g4" class="clip cap" data-start="4.56" data-duration="0.83" data-track-index="1"><span class="cap-inner"><span class="w" id="cap-w4-0" data-t="4.644">Loch</span> <span class="w" id="cap-w4-1" data-t="4.84">trotzdem</span> <span class="w" id="cap-w4-2" data-t="5.286">noch</span></span></div>
+    <div id="cap-g5" class="clip cap" data-start="5.39" data-duration="0.53" data-track-index="1"><span class="cap-inner"><span class="w" id="cap-w5-0" data-t="5.472">Luft.</span></span></div>
+    <div id="cap-g6" class="clip cap" data-start="5.92" data-duration="0.57" data-track-index="1"><span class="cap-inner"><span class="w" id="cap-w6-0" data-t="6.001">Und</span> <span class="w" id="cap-w6-1" data-t="6.136">das</span> <span class="w" id="cap-w6-2" data-t="6.271">kleine</span></span></div>
+    <div id="cap-g7" class="clip cap" data-start="6.49" data-duration="1.03" data-track-index="1"><span class="cap-inner"><span class="w" id="cap-w7-0" data-t="6.571">Loch</span> <span class="w" id="cap-w7-1" data-t="6.737">im</span> <span class="w" id="cap-w7-2" data-t="6.862">Stift?</span></span></div>
+    <div id="cap-g8" class="clip cap" data-start="7.52" data-duration="0.68" data-track-index="1"><span class="cap-inner"><span class="w" id="cap-w8-0" data-t="7.597">Damit</span> <span class="w" id="cap-w8-1" data-t="7.878">die</span> <span class="w" id="cap-w8-2" data-t="7.992">Tinte</span></span></div>
+    <div id="cap-g9" class="clip cap" data-start="8.20" data-duration="1.29" data-track-index="1"><span class="cap-inner"><span class="w" id="cap-w9-0" data-t="8.282">gleichmäßig</span> <span class="w" id="cap-w9-1" data-t="8.852">fließt.</span></span></div>
+    <div id="cap-g10" class="clip cap" data-start="9.49" data-duration="1.23" data-track-index="1"><span class="cap-inner"><span class="w" id="cap-w10-0" data-t="9.567">Wusstest</span> <span class="w" id="cap-w10-1" data-t="9.94">du</span> <span class="w" id="cap-w10-2" data-t="10.034">das?</span></span></div>
+    <div id="cap-g11" class="clip cap" data-start="10.72" data-duration="1.37" data-track-index="1"><span class="cap-inner"><span class="w" id="cap-w11-0" data-t="10.801">Folg</span> <span class="w" id="cap-w11-1" data-t="11.112">für</span> <span class="w" id="cap-w11-2" data-t="11.257">mehr.</span></span></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      document.querySelectorAll("#root .cap").forEach((g) => {
+        const s = parseFloat(g.dataset.start);
+        const e = s + parseFloat(g.dataset.duration);
+        const inner = g.querySelector(".cap-inner");
+        tl.fromTo(inner, { opacity: 0, y: 16, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.16, ease: "power3.out" }, s);
+        g.querySelectorAll(".w").forEach((w) => {
+          tl.fromTo(w, { color: "#ffffff" }, { color: "#ffb21f", duration: 0.06 }, parseFloat(w.dataset.t));
+          tl.to(w, { color: "#ffffff", duration: 0.14 }, parseFloat(w.dataset.t) + 0.34);
+        });
+        tl.to(inner, { opacity: 0, duration: 0.1, ease: "power2.in" }, e - 0.1);
+        tl.set(inner, { opacity: 0 }, e);
+      });
+      window.__timelines["captions"] = tl;
+    })();
+  </script>
+</template>

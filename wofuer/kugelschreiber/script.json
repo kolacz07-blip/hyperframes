@@ -1,0 +1,73 @@
+{
+  "title": "Wofür ist das? #2 – das Loch im Kugelschreiber-Deckel",
+  "note": "Serie 'Wofür ist das?', Kino-Look, 9:16. Neue Regeln nach Folge 1: Teil groß ab Bild 0, Antwort bis ~4 s, ~15 s, Follow-Hinweis früh.",
+  "duration": 14.4,
+  "lines": [
+    {
+      "id": "l1",
+      "start": 0.3,
+      "end": 2.6,
+      "text": "Warum hat dieser Kugelschreiber-Deckel ein Loch?"
+    },
+    {
+      "id": "l2",
+      "start": 2.8,
+      "end": 6.2,
+      "text": "Falls ihn jemand verschluckt, kommt durchs Loch trotzdem noch Luft."
+    },
+    {
+      "id": "l3",
+      "start": 6.5,
+      "end": 9.8,
+      "text": "Und das kleine Loch im Stift? Damit die Tinte gleichmäßig fließt."
+    },
+    {
+      "id": "l4",
+      "start": 10.1,
+      "end": 12,
+      "text": "Wusstest du das? Folg für mehr."
+    }
+  ],
+  "marks": [
+    {
+      "name": "loch",
+      "line": "l1",
+      "word": "Loch"
+    },
+    {
+      "name": "verschluckt",
+      "line": "l2",
+      "word": "verschluckt"
+    },
+    {
+      "name": "luft",
+      "line": "l2",
+      "word": "Luft"
+    },
+    {
+      "name": "stift",
+      "line": "l3",
+      "word": "Stift"
+    },
+    {
+      "name": "tinte",
+      "line": "l3",
+      "word": "Tinte"
+    },
+    {
+      "name": "gleichmaessig",
+      "line": "l3",
+      "word": "gleichmäßig"
+    },
+    {
+      "name": "wusstest",
+      "line": "l4",
+      "word": "Wusstest"
+    },
+    {
+      "name": "folg",
+      "line": "l4",
+      "word": "Folg"
+    }
+  ]
+}
