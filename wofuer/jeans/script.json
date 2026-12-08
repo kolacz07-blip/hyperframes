@@ -1,0 +1,78 @@
+{
+  "title": "Wofür ist das? #3 – die Mini-Tasche in der Jeans",
+  "note": "Kino-Look, 9:16. Nach Folge 2: Rate-Frage vorne, konkrete Ankündigung von Teil 4 am Ende.",
+  "duration": 19.3,
+  "lines": [
+    {
+      "id": "l1",
+      "start": 0.3,
+      "end": 3,
+      "text": "Wofür ist diese Mini-Tasche an deiner Jeans? Rate mal!"
+    },
+    {
+      "id": "l2",
+      "start": 3.2,
+      "end": 7,
+      "text": "Sie war für Taschenuhren – damals trug man die Uhr nicht am Handgelenk."
+    },
+    {
+      "id": "l3",
+      "start": 7.3,
+      "end": 11,
+      "text": "Und die kleinen Nieten? Die halten die Taschen zusammen, damit sie nicht reißen."
+    },
+    {
+      "id": "l4",
+      "start": 11.3,
+      "end": 14.5,
+      "text": "Morgen: die Hubbel auf deiner Tastatur. Folg, damit du's nicht verpasst!"
+    }
+  ],
+  "marks": [
+    {
+      "name": "tasche",
+      "line": "l1",
+      "word": "Mini-Tasche"
+    },
+    {
+      "name": "rate",
+      "line": "l1",
+      "word": "Rate"
+    },
+    {
+      "name": "taschenuhren",
+      "line": "l2",
+      "word": "Taschenuhren"
+    },
+    {
+      "name": "handgelenk",
+      "line": "l2",
+      "word": "Handgelenk"
+    },
+    {
+      "name": "nieten",
+      "line": "l3",
+      "word": "Nieten"
+    },
+    {
+      "name": "reissen",
+      "line": "l3",
+      "word": "reißen"
+    },
+    {
+      "name": "morgen",
+      "line": "l4",
+      "word": "Morgen"
+    },
+    {
+      "name": "hubbel",
+      "line": "l4",
+      "word": "Hubbel"
+    },
+    {
+      "name": "folg",
+      "line": "l4",
+      "word": "Folg"
+    }
+  ]
+}

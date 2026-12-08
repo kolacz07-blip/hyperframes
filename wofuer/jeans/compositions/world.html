@@ -1,0 +1,703 @@
+<template>
+  <style>
+    #flash {
+      position: absolute;
+      inset: 0;
+      background: #fff2d6;
+      opacity: 0;
+    }
+    #nudge {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 170px;
+      text-align: center;
+    }
+    #nudge-pill {
+      display: inline-block;
+      opacity: 0;
+      padding: 14px 30px;
+      border-radius: 999px;
+      background: rgba(8, 8, 10, 0.8);
+      border: 2px solid #ffb21f;
+      color: #fff;
+      font-weight: 700;
+      font-size: 40px;
+    }
+    #nudge-pill b {
+      color: #ffb21f;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: radial-gradient(90% 60% at 50% 45%, #22180e 0%, #0b0a09 60%, #050505 100%);
+      font-family: "Inter", sans-serif;
+    }
+    .bokeh {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(46px);
+      opacity: 0.26;
+    }
+    #world-canvas {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+    }
+    #vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(75% 55% at 50% 46%, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.7) 100%);
+    }
+    /* ---------- hook text */
+    #hook {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 140px;
+      text-align: center;
+    }
+    #tag {
+      display: inline-block;
+      border: 2px solid rgba(255, 255, 255, 0.4);
+      border-radius: 999px;
+      padding: 12px 30px;
+      color: #fff;
+      font-weight: 700;
+      font-size: 30px;
+      letter-spacing: 0.22em;
+      background: rgba(0, 0, 0, 0.35);
+    }
+    #tag b {
+      color: #ffb21f;
+    }
+    #headline {
+      margin-top: 26px;
+      color: #fff;
+      font-weight: 900;
+      font-size: 104px;
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+      text-shadow: 0 6px 30px rgba(0, 0, 0, 0.9);
+    }
+    #headline .hl {
+      color: #ffb21f;
+    }
+    /* ---------- the ? / ! badge, placed next to the hole every frame */
+    #badge {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 200px;
+      height: 200px;
+    }
+    #badge-in {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.45);
+      box-shadow:
+        0 0 0 6px #ffb21f,
+        0 0 50px 10px rgba(255, 160, 30, 0.45);
+    }
+    .glyph {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffb21f;
+      font-weight: 900;
+      font-size: 140px;
+      line-height: 1;
+    }
+    /* ---------- labels anchored to 3D points */
+    .lbl {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 0;
+      height: 0;
+    }
+    .lbl-in {
+      opacity: 0;
+    }
+    .lbl .dot {
+      position: absolute;
+      left: -11px;
+      top: -11px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #ffb21f;
+      box-shadow: 0 0 18px 4px rgba(255, 170, 40, 0.7);
+    }
+    .lbl .stem {
+      position: absolute;
+      left: -2px;
+      bottom: 0;
+      width: 4px;
+      height: var(--h, 90px);
+      background: linear-gradient(to top, rgba(255, 178, 31, 0.9), rgba(255, 178, 31, 0.2));
+    }
+    .lbl.blue .stem {
+      background: linear-gradient(to top, rgba(143, 196, 255, 0.9), rgba(143, 196, 255, 0.2));
+    }
+    .lbl .txt {
+      position: absolute;
+      left: 0;
+      bottom: var(--h, 90px);
+      transform: translateX(-50%);
+      white-space: nowrap;
+      padding: 10px 24px 12px;
+      border-radius: 14px;
+      background: rgba(8, 8, 10, 0.78);
+      border: 2px solid rgba(255, 178, 31, 0.85);
+      color: #fff;
+      font-weight: 700;
+      font-size: 50px;
+      line-height: 1.1;
+    }
+    .lbl .txt b {
+      color: #ffb21f;
+      font-weight: 900;
+    }
+    .lbl.blue .dot {
+      background: #8fc4ff;
+      box-shadow: 0 0 18px 4px rgba(120, 180, 255, 0.7);
+    }
+    .lbl.blue .txt {
+      border-color: rgba(143, 196, 255, 0.9);
+    }
+    .lbl.blue .txt b {
+      color: #8fc4ff;
+    }
+    /* ---------- follow pill */
+    #follow {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 300px;
+      text-align: center;
+      opacity: 0;
+    }
+    #follow-pill {
+      display: inline-block;
+      padding: 26px 46px 30px;
+      border-radius: 40px;
+      background: rgba(8, 8, 10, 0.82);
+      border: 3px solid #ffb21f;
+      box-shadow: 0 0 60px 6px rgba(255, 160, 30, 0.35);
+    }
+    #follow-top {
+      color: #fff;
+      font-weight: 900;
+      font-size: 64px;
+      letter-spacing: -0.02em;
+    }
+    #follow-user {
+      margin-top: 6px;
+      color: #ffb21f;
+      font-weight: 700;
+      font-size: 50px;
+    }
+    #follow-sub {
+      margin-top: 10px;
+      color: rgba(255, 255, 255, 0.75);
+      font-weight: 700;
+      font-size: 36px;
+    }
+    #teaser {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 230px;
+      text-align: center;
+      opacity: 0;
+    }
+    #teaser-tag {
+      display: inline-block;
+      padding: 12px 30px;
+      border-radius: 999px;
+      background: #ffb21f;
+      color: #111;
+      font-weight: 900;
+      font-size: 36px;
+      letter-spacing: 0.16em;
+    }
+    #teaser-title {
+      margin-top: 24px;
+      color: #fff;
+      font-weight: 900;
+      font-size: 96px;
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+      text-shadow: 0 6px 30px rgba(0, 0, 0, 0.9);
+    }
+    #teaser-title .hl {
+      color: #ffb21f;
+    }
+    #follow {
+      top: 1000px;
+    }
+    #nudge {
+      top: 470px;
+    }
+  </style>
+  <div id="root" data-composition-id="world" data-width="1080" data-height="1920" data-layout-allow-overlap data-layout-allow-overflow>
+    <div class="bokeh" style="left: -80px; top: 1250px; width: 420px; height: 420px; background: #ff9a2a"></div>
+    <div class="bokeh" style="left: 760px; top: 1420px; width: 300px; height: 300px; background: #ff5a2a"></div>
+    <div class="bokeh" style="left: 820px; top: 90px; width: 260px; height: 260px; background: #3a8cff"></div>
+    <div class="bokeh" style="left: 40px; top: 40px; width: 180px; height: 180px; background: #ffb21f"></div>
+    <canvas id="world-canvas" width="1080" height="1920"></canvas>
+    <div id="vignette"></div>
+
+    <div id="lbl-uhr" style="--h: 110px" class="lbl"><div class="lbl-in"><div class="stem"></div><div class="dot"></div><div class="txt"><b>Taschenuhr</b></div></div></div>
+    <div id="lbl-niete" style="--h: 120px" class="lbl"><div class="lbl-in"><div class="stem"></div><div class="dot"></div><div class="txt"><b>Niete</b> aus Kupfer</div></div></div>
+    <div id="lbl-reissen" style="--h: 260px" class="lbl blue"><div class="lbl-in"><div class="stem"></div><div class="dot"></div><div class="txt">reißt <b>nicht</b> ein</div></div></div>
+
+    <div id="badge">
+      <div id="badge-in">
+        <div class="glyph" id="glyph-q">?</div>
+        <div class="glyph" id="glyph-x">!</div>
+      </div>
+    </div>
+
+    <div id="hook">
+      <div id="tag">WOFÜR IST DAS? <b>#3</b></div>
+      <div id="headline">Wofür ist diese<br /><span class="hl">Mini-Tasche?</span></div>
+    </div>
+    <div id="nudge"><div id="nudge-pill">💬 <b>Rate mal</b> in den Kommentaren</div></div>
+
+    <div id="teaser">
+      <div id="teaser-tag">MORGEN · TEIL 4</div>
+      <div id="teaser-title">Die Hubbel auf<br /><span class="hl">F und J</span></div>
+    </div>
+    <div id="follow">
+      <div id="follow-pill">
+        <div id="follow-top">Folg, um's nicht zu verpassen</div>
+        <div id="follow-user" data-var-text="username">@wasmachtdasteil</div>
+      </div>
+    </div>
+    <div id="flash"></div>
+  </div>
+  <script>
+    (function () {
+      /*TIMING*/ const LINES = {"l1":{"start":0.3,"end":3.97},"l2":{"start":4.104,"end":7.691},"l3":{"start":7.981,"end":11.858},"l4":{"start":12.252,"end":16.637}}; const M = {"tasche":1.285,"rate":3.327,"taschenuhren":4.581,"handgelenk":7.007,"nieten":8.634,"reissen":11.288,"morgen":12.252,"hubbel":13.123,"folg":14.885}; /*END TIMING*/
+      const DUR = 19.3;
+      const T = THREE;
+      const clamp01 = (x) => Math.max(0, Math.min(1, x));
+      const ramp = (a, b, t) => clamp01((t - a) / (b - a));
+      const lerp = (a, b, k) => a + (b - a) * k;
+      const io = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+      const out3 = (x) => 1 - Math.pow(1 - x, 3);
+      const outBack = (x) => 1 + 2.2 * Math.pow(x - 1, 3) + 1.2 * Math.pow(x - 1, 2);
+      function rng(seed) {
+        return function () {
+          seed |= 0;
+          seed = (seed + 0x6d2b79f5) | 0;
+          let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      // ---------- shots, derived from the voice
+      const tDrop = M.taschenuhren - 0.15; // the watch falls into the pocket
+      const tLand = tDrop + 0.9;
+      const tRivet = M.nieten - 0.35; // camera to the rivet
+      const tCut = LINES.l4.start - 0.15; // cut to the keyboard teaser
+
+      // ---------- renderer
+      const canvas = document.getElementById("world-canvas");
+      const renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
+      renderer.setPixelRatio(1);
+      renderer.setSize(1080, 1920, false);
+      renderer.setClearColor(0x000000, 0);
+      const camera = new T.PerspectiveCamera(40, 1080 / 1920, 0.05, 400);
+      const scene = new T.Scene();
+      scene.add(new T.HemisphereLight("#ffe2c0", "#140c06", 0.55));
+      const key = new T.DirectionalLight("#ffd6a0", 1.25);
+      key.position.set(-5, 6, 8);
+      scene.add(key);
+      const rim = new T.DirectionalLight("#7fb0ff", 0.9);
+      rim.position.set(6, -2, 3);
+      scene.add(rim);
+
+      function canvasTex(w, h, draw) {
+        const cv = document.createElement("canvas");
+        cv.width = w;
+        cv.height = h;
+        draw(cv.getContext("2d"), w, h);
+        const tx = new T.CanvasTexture(cv);
+        tx.anisotropy = 8;
+        return tx;
+      }
+      const glowTex = canvasTex(128, 128, (g) => {
+        const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+        gr.addColorStop(0, "rgba(255,176,50,1)");
+        gr.addColorStop(0.3, "rgba(255,176,50,0.45)");
+        gr.addColorStop(1, "rgba(255,176,50,0)");
+        g.fillStyle = gr;
+        g.fillRect(0, 0, 128, 128);
+      });
+
+      // ---------- denim: twill lines + noise, orange stitching drawn in
+      function denim(w, h, seed, draw) {
+        return canvasTex(w, h, (g) => {
+          const r = rng(seed);
+          g.fillStyle = "#1d3557";
+          g.fillRect(0, 0, w, h);
+          for (let i = -h; i < w; i += 5) {
+            g.strokeStyle = `rgba(${150 + r() * 60},${170 + r() * 50},${220},${0.06 + r() * 0.08})`;
+            g.lineWidth = 2;
+            g.beginPath();
+            g.moveTo(i, h);
+            g.lineTo(i + h, 0);
+            g.stroke();
+          }
+          for (let i = 0; i < 4000; i++) {
+            g.fillStyle = `rgba(255,255,255,${r() * 0.05})`;
+            g.fillRect(r() * w, r() * h, 2, 2);
+          }
+          if (draw) draw(g, w, h);
+        });
+      }
+      const stitch = (g, pts, off) => {
+        g.save();
+        g.strokeStyle = "#e0a040";
+        g.lineWidth = 5;
+        g.setLineDash([16, 10]);
+        g.lineDashOffset = off || 0;
+        g.beginPath();
+        pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y)));
+        g.stroke();
+        g.restore();
+      };
+
+      // ===== jeans front (fabric 6 x 9 units, waves a little)
+      const jeans = new T.Group();
+      scene.add(jeans);
+      const FW = 7, FH = 13;
+      const fabricTex = denim(1024, 1536, 3, (g, w, h) => {
+        // main pocket opening: a curve from the waistband down to the side
+        const curve = (o) => {
+          const pts = [];
+          for (let i = 0; i <= 40; i++) {
+            const u = i / 40;
+            pts.push([w * (0.05 + 0.75 * u), h * (0.12 + 0.3 * Math.pow(u, 1.6)) + o]);
+          }
+          return pts;
+        };
+        g.fillStyle = "rgba(0,0,0,0.35)";
+        g.beginPath();
+        curve(0).forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y)));
+        g.lineTo(w * 0.8, h * 0.44);
+        g.lineTo(w * 0.8, h * 0.465);
+        g.stroke();
+        g.strokeStyle = "rgba(0,0,0,0.55)";
+        g.lineWidth = 10;
+        g.beginPath();
+        curve(0).forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y)));
+        g.stroke();
+        stitch(g, curve(22));
+        stitch(g, curve(40), 8);
+        // waistband at the top
+        g.fillStyle = "rgba(0,0,0,0.25)";
+        g.fillRect(0, 0, w, h * 0.06);
+        stitch(g, [[0, h * 0.06], [w, h * 0.06]]);
+        stitch(g, [[0, h * 0.045], [w, h * 0.045]], 6);
+      });
+      const fabricGeo = new T.PlaneGeometry(FW, FH, 40, 60);
+      {
+        const p = fabricGeo.attributes.position;
+        for (let i = 0; i < p.count; i++) {
+          const x = p.getX(i), y = p.getY(i);
+          p.setZ(i, 0.12 * Math.sin(x * 0.9 + 0.5) * Math.cos(y * 0.5) - 0.02 * x * x);
+        }
+        fabricGeo.computeVertexNormals();
+      }
+      const fabric = new T.Mesh(fabricGeo, new T.MeshStandardMaterial({ map: fabricTex, roughness: 0.95 }));
+      fabric.position.y = 2.2;
+      jeans.add(fabric);
+
+      // the watch pocket: a raised patch inside the main pocket area, opening at its top edge
+      const PW = 1.5, PH = 1.35;
+      const POCKET = new T.Vector3(0.55, 1.35, 0.3); // centre of the patch
+      const patchTex = denim(512, 460, 9, (g, w, h) => {
+        stitch(g, [[18, 30], [18, h - 18], [w - 18, h - 18], [w - 18, 30]]);
+        stitch(g, [[36, 30], [36, h - 36], [w - 36, h - 36], [w - 36, 30]], 8);
+        stitch(g, [[0, 26], [w, 26]], 4);
+      });
+      const patchMat = new T.MeshStandardMaterial({ map: patchTex, roughness: 0.9, color: "#c9d7f0" });
+      const patch = new T.Mesh(new T.BoxGeometry(PW, PH, 0.06), patchMat);
+      patch.position.copy(POCKET);
+      jeans.add(patch);
+      const slit = new T.Mesh(new T.BoxGeometry(PW - 0.06, 0.035, 0.07), new T.MeshBasicMaterial({ color: "#05070c" }));
+      slit.position.set(POCKET.x, POCKET.y + PH / 2 - 0.02, POCKET.z + 0.005);
+      jeans.add(slit);
+      const pocketGlow = new T.Sprite(new T.SpriteMaterial({ map: glowTex, transparent: true, depthWrite: false, blending: T.AdditiveBlending }));
+      pocketGlow.position.set(POCKET.x, POCKET.y, POCKET.z + 0.2);
+      pocketGlow.scale.set(2.6, 2.4, 1);
+      jeans.add(pocketGlow);
+
+      // copper rivets at the pocket corners
+      const copper = new T.MeshStandardMaterial({ color: "#c77a3a", metalness: 0.9, roughness: 0.3, emissive: "#000000" });
+      const rivets = [];
+      const rivetPos = [
+        [POCKET.x - PW / 2 + 0.07, POCKET.y + PH / 2 - 0.08],
+        [POCKET.x + PW / 2 - 0.07, POCKET.y + PH / 2 - 0.08],
+        [2.6, 2.95],
+      ];
+      rivetPos.forEach(([x, y]) => {
+        const r = new T.Group();
+        const head = new T.Mesh(new T.CylinderGeometry(0.075, 0.08, 0.03, 32), copper);
+        head.rotation.x = Math.PI / 2;
+        const dome = new T.Mesh(new T.SphereGeometry(0.075, 32, 8, 0, Math.PI * 2, 0, Math.PI / 2), copper);
+        dome.rotation.x = Math.PI / 2;
+        dome.scale.y = 0.3;
+        dome.position.z = 0.015;
+        r.add(head, dome);
+        r.position.set(x, y, POCKET.z + 0.06);
+        jeans.add(r);
+        rivets.push(r);
+      });
+      const RIVET = rivets[1];
+      // pull arrows around the rivet (the force it holds)
+      const arrowMat = new T.MeshBasicMaterial({ color: "#8fc4ff", transparent: true });
+      const pulls = [];
+      [[1, 0.6], [0.2, -1], [-1, 0.2]].forEach(([dx, dy]) => {
+        const g = new T.Group();
+        const len = Math.hypot(dx, dy);
+        const shaft = new T.Mesh(new T.CylinderGeometry(0.03, 0.03, 0.4, 10), arrowMat);
+        shaft.position.y = 0.2;
+        const head = new T.Mesh(new T.ConeGeometry(0.08, 0.16, 12), arrowMat);
+        head.position.y = 0.46;
+        g.add(shaft, head);
+        g.rotation.z = Math.atan2(-dx / len, dy / len);
+        g.userData = { dx: dx / len, dy: dy / len };
+        jeans.add(g);
+        pulls.push(g);
+      });
+
+      // ===== the pocket watch (gold, ticking), slides into the pocket
+      const gold = new T.MeshStandardMaterial({ color: "#e2b04a", metalness: 0.95, roughness: 0.22 });
+      const watch = new T.Group();
+      const caseM = new T.Mesh(new T.CylinderGeometry(0.5, 0.5, 0.12, 64), gold);
+      caseM.rotation.x = Math.PI / 2;
+      const faceTex = canvasTex(256, 256, (g) => {
+        g.fillStyle = "#f6efe0";
+        g.beginPath();
+        g.arc(128, 128, 128, 0, Math.PI * 2);
+        g.fill();
+        g.fillStyle = "#2a2a2a";
+        for (let i = 0; i < 12; i++) {
+          const a = (i / 12) * Math.PI * 2;
+          g.fillRect(128 + Math.sin(a) * 100 - 4, 128 - Math.cos(a) * 100 - 10, 8, 20);
+        }
+      });
+      const face = new T.Mesh(new T.CircleGeometry(0.43, 64), new T.MeshBasicMaterial({ map: faceTex }));
+      face.position.z = 0.062;
+      const bezel = new T.Mesh(new T.TorusGeometry(0.46, 0.04, 12, 64), gold);
+      bezel.position.z = 0.06;
+      const crown = new T.Mesh(new T.CylinderGeometry(0.08, 0.08, 0.12, 20), gold);
+      crown.position.y = 0.56;
+      const bow = new T.Mesh(new T.TorusGeometry(0.12, 0.025, 10, 32), gold);
+      bow.position.y = 0.7;
+      const handMat = new T.MeshBasicMaterial({ color: "#1a1a1a" });
+      const hourH = new T.Mesh(new T.BoxGeometry(0.04, 0.22, 0.01), handMat);
+      hourH.geometry.translate(0, 0.11, 0);
+      const minH = new T.Mesh(new T.BoxGeometry(0.03, 0.34, 0.01), handMat);
+      minH.geometry.translate(0, 0.17, 0);
+      hourH.position.z = minH.position.z = 0.07;
+      watch.add(caseM, face, bezel, crown, bow, hourH, minH);
+      jeans.add(watch);
+      // chain from the bow, hanging out of the pocket to the belt loop side
+      const chainPts = [];
+      for (let i = 0; i <= 40; i++) chainPts.push(new T.Vector3());
+      const chainCurve = new T.CatmullRomCurve3(chainPts);
+      let chain = null;
+      const chainMat = gold;
+
+      // ===== keyboard teaser (separate place)
+      const keys = new T.Group();
+      keys.position.set(40, 0, 0);
+      scene.add(keys);
+      const keyMat = new T.MeshStandardMaterial({ color: "#23262d", roughness: 0.55, metalness: 0.1 });
+      const letters = "QWERTZUIOPASDFGHJKLYXCVBNM";
+      const rows = ["QWERTZUIOP", "ASDFGHJKL", "YXCVBNM"];
+      const bumps = [];
+      rows.forEach((row, ri) => {
+        [...row].forEach((ch, ci) => {
+          const k = new T.Group();
+          const cap = new T.Mesh(new T.BoxGeometry(0.86, 0.86, 0.3), keyMat);
+          const lt = canvasTex(128, 128, (g) => {
+            g.fillStyle = ch === "F" || ch === "J" ? "#ffb21f" : "#d9dde6";
+            g.font = "700 62px Inter, sans-serif";
+            g.textAlign = "center";
+            g.textBaseline = "middle";
+            g.fillText(ch, 64, 50);
+          });
+          const top = new T.Mesh(new T.PlaneGeometry(0.8, 0.8), new T.MeshBasicMaterial({ map: lt, transparent: true }));
+          top.position.z = 0.151;
+          k.add(cap, top);
+          if (ch === "F" || ch === "J") {
+            const bump = new T.Mesh(new T.CapsuleGeometry(0.03, 0.22, 4, 12), new T.MeshStandardMaterial({ color: "#ffb21f", emissive: "#ff8a00", emissiveIntensity: 0.6 }));
+            bump.rotation.z = Math.PI / 2;
+            bump.position.set(0, -0.31, 0.17);
+            k.add(bump);
+            const gl = new T.Sprite(new T.SpriteMaterial({ map: glowTex, transparent: true, depthWrite: false, blending: T.AdditiveBlending }));
+            gl.position.set(0, -0.2, 0.3);
+            gl.scale.set(1.2, 1.2, 1);
+            k.add(gl);
+            bumps.push(gl);
+          }
+          k.position.set((ci - 4.5) * 0.96 + ri * 0.3, -ri * 0.96, 0);
+          keys.add(k);
+        });
+      });
+      keys.rotation.set(-0.75, 0, 0.12);
+
+      // ---------- camera
+      const CAM = {
+        A0: { p: [0.75, 0.2, 7.4], l: [0.55, 2.35, 0.3] },
+        A1: { p: [0.65, 0.45, 6.6], l: [0.55, 2.4, 0.3] },
+        B: { p: [0.3, 0.9, 6.4], l: [0.5, 2.35, 0.3] },
+        C: { p: [1.4, 1.3, 4.3], l: [1.2, 2.45, 0.3] },
+        K0: { p: [40.3, -6.3, 10.6], l: [40.3, -1.4, 0.5] },
+        K1: { p: [40.3, -5.9, 9.9], l: [40.3, -1.35, 0.5] },
+      };
+      function camAt(t) {
+        let a, b, k;
+        if (t < tDrop - 0.2) [a, b, k] = [CAM.A0, CAM.A1, io(ramp(0, tDrop - 0.2, t))];
+        else if (t < tRivet) [a, b, k] = [CAM.A1, CAM.B, io(ramp(tDrop - 0.2, tDrop + 0.7, t))];
+        else if (t < tCut) [a, b, k] = [CAM.B, CAM.C, io(ramp(tRivet, tRivet + 0.8, t))];
+        else [a, b, k] = [CAM.K0, CAM.K1, out3(ramp(tCut, DUR, t))];
+        return { p: a.p.map((v, j) => lerp(v, b.p[j], k)), l: a.l.map((v, j) => lerp(v, b.l[j], k)) };
+      }
+
+      // ---------- anchors
+      const v3 = new T.Vector3();
+      function toScreen(obj, x, y, z) {
+        v3.set(x, y, z);
+        obj.localToWorld(v3);
+        v3.project(camera);
+        return [(v3.x * 0.5 + 0.5) * 1080, (-v3.y * 0.5 + 0.5) * 1920];
+      }
+      const place = (id, xy) => {
+        const el = document.getElementById(id);
+        el.style.left = Math.max(300, Math.min(780, xy[0])).toFixed(1) + "px";
+        el.style.top = xy[1].toFixed(1) + "px";
+      };
+      const badge = document.getElementById("badge");
+
+      // ---------- render (pure function of t)
+      function render(t) {
+        const pulse = 0.7 + 0.3 * Math.sin(t * 6.5);
+        jeans.visible = t < tCut;
+        keys.visible = t >= tCut;
+
+        // pocket glow during the question
+        pocketGlow.material.opacity = 0.55 * pulse * (1 - ramp(tDrop, tDrop + 0.4, t));
+
+        // watch: hangs above, then drops into the pocket (behind the patch), chain stays out
+        const fall = outBack(ramp(tDrop, tLand, t));
+        const wy = lerp(POCKET.y + 2.6, POCKET.y + PH / 2 - 0.12, fall);
+        watch.position.set(POCKET.x - 0.05, wy, POCKET.z - 0.14);
+        watch.rotation.z = lerp(0.5, -0.12, fall);
+        watch.visible = t > tDrop - 0.05;
+        const tick = Math.floor(t * 2) / 2;
+        minH.rotation.z = -tick * 0.5;
+        hourH.rotation.z = -1.1 - tick * 0.05;
+        // chain: from the bow up over the slit, then a loose loop down to the side
+        const bowW = new T.Vector3(watch.position.x + Math.sin(-watch.rotation.z) * 0.7, wy + Math.cos(watch.rotation.z) * 0.7, POCKET.z - 0.05);
+        const anchor = new T.Vector3(POCKET.x - 1.5, POCKET.y + 1.5, 0.15);
+        const above = new T.Vector3(POCKET.x - 0.5, POCKET.y + PH / 2 + 0.04, POCKET.z + 0.06);
+        for (let i = 0; i <= 40; i++) {
+          const u = i / 40;
+          const p = chainPts[i];
+          if (u < 0.3) p.lerpVectors(bowW, above, u / 0.3);
+          else {
+            const k = (u - 0.3) / 0.7;
+            p.lerpVectors(above, anchor, k);
+            p.y -= Math.sin(k * Math.PI) * 0.9;
+            p.z = lerp(above.z, anchor.z, k) + 0.04;
+          }
+        }
+        if (chain) {
+          jeans.remove(chain);
+          chain.geometry.dispose();
+        }
+        chain = new T.Mesh(new T.TubeGeometry(chainCurve, 80, 0.022, 6, false), chainMat);
+        chain.visible = watch.visible;
+        jeans.add(chain);
+
+        // rivets flash on "Nieten", pull arrows on "reißen"
+        const rv = ramp(M.nieten - 0.05, M.nieten + 0.2, t);
+        copper.emissive.setRGB(0.5 * rv * pulse, 0.22 * rv * pulse, 0.05 * rv * pulse);
+        const pullOn = out3(ramp(M.reissen - 0.5, M.reissen, t));
+        arrowMat.opacity = pullOn;
+        pulls.forEach((a) => {
+          a.visible = pullOn > 0.01;
+          const d = 0.22 + 0.1 * pullOn + 0.04 * Math.sin(t * 10);
+          a.position.set(RIVET.position.x + a.userData.dx * d, RIVET.position.y + a.userData.dy * d, RIVET.position.z + 0.05);
+        });
+
+        // keyboard: the two bumps glow
+        bumps.forEach((b) => (b.material.opacity = 0.5 + 0.5 * pulse));
+
+        const c = camAt(t);
+        camera.position.set(c.p[0], c.p[1], c.p[2]);
+        camera.lookAt(c.l[0], c.l[1], c.l[2]);
+        camera.updateMatrixWorld();
+        scene.updateMatrixWorld(true);
+        renderer.render(scene, camera);
+
+        const h = toScreen(jeans, POCKET.x + PW / 2, POCKET.y + PH / 2, POCKET.z);
+        badge.style.left = Math.min(860 - 200, h[0] - 60).toFixed(1) + "px";
+        badge.style.top = (h[1] - 120).toFixed(1) + "px";
+        place("lbl-uhr", toScreen(watch, 0, 0.75, 0.1));
+        place("lbl-niete", toScreen(RIVET, 0, 0.12, 0.05));
+        place("lbl-reissen", toScreen(RIVET, -0.15, 0.1, 0.05));
+      }
+
+      // ---------- timeline
+      const tl = gsap.timeline({ paused: true });
+      const state = { t: 0 };
+      tl.to(state, { t: DUR, duration: DUR, ease: "none", onUpdate: () => render(state.t) }, 0);
+      function showLabel(id, a, b) {
+        const el = "#" + id + " .lbl-in";
+        tl.fromTo(el, { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)", immediateRender: false }, a);
+        tl.to(el, { opacity: 0, duration: 0.15, ease: "power2.in" }, b - 0.15);
+      }
+      showLabel("lbl-uhr", tLand - 0.2, tRivet);
+      showLabel("lbl-niete", M.nieten + 0.1, M.reissen - 0.05);
+      showLabel("lbl-reissen", M.reissen - 0.3, tCut);
+
+      // hook text + ? badge from frame 0; ? turns into ! when the answer lands
+      tl.fromTo("#hook", { opacity: 1, y: 0 }, { opacity: 0, y: -40, duration: 0.2, ease: "power2.in" }, tDrop - 0.25);
+      tl.fromTo("#glyph-x", { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+      tl.to("#glyph-q", { opacity: 0, scale: 0.4, rotation: -90, duration: 0.18, ease: "power2.in" }, tDrop - 0.2);
+      tl.to("#glyph-x", { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.5)" }, tDrop);
+      tl.to("#badge-in", { opacity: 0, scale: 0.6, duration: 0.2, ease: "power2.in" }, tLand - 0.2);
+
+      // "Rate mal" prompt right on "Rate", before the answer
+      tl.fromTo("#nudge-pill", { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.25, ease: "back.out(2)", immediateRender: false }, M.rate - 0.1);
+      tl.to("#nudge-pill", { opacity: 0, duration: 0.2, ease: "power2.in" }, M.rate + 1.6);
+
+      // cut flash + teaser for part 4 + follow
+      tl.fromTo("#flash", { opacity: 0 }, { opacity: 0.55, duration: 0.06, ease: "power2.out", immediateRender: false }, tCut - 0.06);
+      tl.to("#flash", { opacity: 0, duration: 0.22, ease: "power2.in" }, tCut);
+      tl.fromTo("#teaser", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out", immediateRender: false }, M.morgen - 0.1);
+      tl.fromTo("#follow", { opacity: 0 }, { opacity: 1, duration: 0.2, immediateRender: false }, M.folg - 0.15);
+      tl.fromTo("#follow-pill", { scale: 0.7, y: 40 }, { scale: 1, y: 0, duration: 0.45, ease: "back.out(1.8)", immediateRender: false }, M.folg - 0.15);
+      tl.to("#follow-pill", { scale: 1.06, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.out" }, M.folg + 0.4);
+
+      render(0);
+      window.__timelines["world"] = tl;
+    })();
+  </script>
+</template>

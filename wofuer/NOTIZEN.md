@@ -26,3 +26,9 @@ Kino-Look (dunkel, Chrom, Orange-Akzente), 9:16, ElevenLabs „George" mit 1,12�
 - Reichweite bleibt im Testbatch (~1,3–1,5 Tsd.), TikTok schiebt nicht weiter: 0 Kommentare, 0 Shares.
 - Weiterhin 0 Follower. Die Autoteile-Folge mit den meisten Follows (Zündkerzen, 14) hat am Ende das nächste Teil angekündigt („Nächstes Mal: Batterie“).
 - Für Folge 3: am Ende das nächste Thema konkret ankündigen (Neugier-Lücke statt „folg für mehr“), eine Kommentar-Frage zurück ins Skript (in Folge 2 fehlte sie), angepinnter Kommentar mit Rate-Frage.
+
+## Folge 3 – was anders ist
+
+- Jeans-Uhrentasche, 19,3 s: Tasche groß ab Bild 0, Taschenuhr fällt bei ~4,5 s hinein (Antwort), Nieten als Bonus-Fakt.
+- Rate-Frage im Skript („Rate mal!“) plus Einblendung „💬 Rate mal in den Kommentaren“ bei ~3,3 s.
+- Ende kündigt Teil 4 konkret an („Morgen: die Hubbel auf deiner Tastatur“) mit Tastatur-Teaser (F und J leuchten) und Follow-Karte.
