@@ -19,3 +19,10 @@ Kino-Look (dunkel, Chrom, Orange-Akzente), 9:16, ElevenLabs „George" mit 1,12�
 - Deckel groß und drehend ab Bild 0, Antwort ab ~3,5 s („verschluckt“), drei schnelle Szenen mit Lichtblitz-Schnitt, 14,4 s.
 - Früher Follow-Hinweis „Folg für Teil 3“ von ~3,4 s bis ~5,2 s.
 - Titelbild-Layout wie Folge 1: Überschrift oben, Teil in der Mitte, Lockzeile + Serien-Tag darunter.
+
+## Lesart nach Folge 2
+
+- Kürzer + Antwort früh wirkt: Ø 7,0 s von 14,4 s (≈ 49 % des Videos statt 30 %), ganz angesehen 10,6 % (fast 3× Folge 1), Like-Rate 2,9 % statt 1,9 %.
+- Reichweite bleibt im Testbatch (~1,3–1,5 Tsd.), TikTok schiebt nicht weiter: 0 Kommentare, 0 Shares.
+- Weiterhin 0 Follower. Die Autoteile-Folge mit den meisten Follows (Zündkerzen, 14) hat am Ende das nächste Teil angekündigt („Nächstes Mal: Batterie“).
+- Für Folge 3: am Ende das nächste Thema konkret ankündigen (Neugier-Lücke statt „folg für mehr“), eine Kommentar-Frage zurück ins Skript (in Folge 2 fehlte sie), angepinnter Kommentar mit Rate-Frage.
