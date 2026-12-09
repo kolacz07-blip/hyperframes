@@ -2,9 +2,10 @@
 
 Kino-Look (dunkel, Chrom, Orange-Akzente), 9:16, ElevenLabs „George" mit 1,12× Tempo, Projekte unter `wofuer/<thema>/`.
 
-| Nr. | Thema                   | Länge  | Aufrufe | Ø Wiedergabe | Ganz angesehen | Likes | Kommentare | Saves | Shares | Neue Follower | Stand                               |
-| --- | ----------------------- | ------ | ------- | ------------ | -------------- | ----- | ---------- | ----- | ------ | ------------- | ----------------------------------- |
-| 1   | Loch im Flugzeugfenster | 25,1 s | 1.501   | 7,5 s        | 3,66 %         | 28    | 1          | 1     | 0      | 0             | ~3 h nach Upload (6.12.2026, 14:31) |
+| Nr. | Thema                    | Länge  | Aufrufe | Ø Wiedergabe | Ganz angesehen | Likes | Kommentare | Saves | Shares | Neue Follower | Stand                                |
+| --- | ------------------------ | ------ | ------- | ------------ | -------------- | ----- | ---------- | ----- | ------ | ------------- | ------------------------------------ |
+| 1   | Loch im Flugzeugfenster  | 25,1 s | 1.501   | 7,5 s        | 3,66 %         | 28    | 1          | 1     | 0      | 0             | ~3 h nach Upload (6.12.2026, 14:31)  |
+| 3   | Mini-Tasche an der Jeans | 19,3 s | 1.423   | 5,4 s        | 6,83 %         | 10    | 2          | 2     | 0      | 0             | ~22 h nach Upload (9.12.2026, 17:05) |
 
 ## Lesart nach Folge 1
 
@@ -32,3 +33,15 @@ Kino-Look (dunkel, Chrom, Orange-Akzente), 9:16, ElevenLabs „George" mit 1,12�
 - Jeans-Uhrentasche, 19,3 s: Tasche groß ab Bild 0, Taschenuhr fällt bei ~4,5 s hinein (Antwort), Nieten als Bonus-Fakt.
 - Rate-Frage im Skript („Rate mal!“) plus Einblendung „💬 Rate mal in den Kommentaren“ bei ~3,3 s.
 - Ende kündigt Teil 4 konkret an („Morgen: die Hubbel auf deiner Tastatur“) mit Tastatur-Teaser (F und J leuchten) und Follow-Karte.
+
+## Lesart nach Folge 3
+
+- Erste Kommentare (2): Rate-Frage im Skript + Einblendung wirkt. Saves 2.
+- Länge schadet: 19,3 s → Ø 5,4 s (28 % des Videos), ganz angesehen 6,8 % – schlechter als Folge 2 (14,4 s, 49 %).
+- Follower weiterhin 0, Reichweite ~1,4 Tsd. (Testbatch).
+- Für Folge 4: wieder ~15 s, Teil ab Bild 0 riesig, Antwort bei ~4,5 s, Rate-Frage bleibt, Teil 5 konkret ankündigen.
+
+## Folge 4 – was anders ist
+
+- Tastatur, 16,2 s: F-Taste mit Hubbel riesig ab Bild 0, Hände legen sich bei ~4,4 s auf F und J (Antwort), Buchstaben gehen aus („ohne hinzuschauen“), rechte Hand springt auf den Ziffernblock (5).
+- Teaser Teil 5: Tankanzeige mit blinkendem Pfeil neben der Zapfsäule. Follow-Karte unter den Untertiteln.

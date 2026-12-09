@@ -1,0 +1,73 @@
+{
+  "title": "Wofür ist das? #4 – die Hubbel auf F und J",
+  "note": "Kino-Look, 9:16. Nach Folge 3: wieder ~15 s, Rate-Frage vorne, Teil 5 konkret ankündigen.",
+  "duration": 16.2,
+  "lines": [
+    {
+      "id": "l1",
+      "start": 0.3,
+      "end": 3,
+      "text": "Wofür sind die kleinen Hubbel auf F und J? Rate mal!"
+    },
+    {
+      "id": "l2",
+      "start": 3.2,
+      "end": 7.4,
+      "text": "Da liegen deine Zeigefinger – so findest du sie blind, ohne hinzuschauen."
+    },
+    {
+      "id": "l3",
+      "start": 7.6,
+      "end": 9.8,
+      "text": "Auch die Fünf am Ziffernblock hat einen."
+    },
+    {
+      "id": "l4",
+      "start": 10,
+      "end": 14,
+      "text": "Morgen: der kleine Pfeil an deiner Tankanzeige. Folg, damit du's nicht verpasst!"
+    }
+  ],
+  "marks": [
+    {
+      "name": "hubbel",
+      "line": "l1",
+      "word": "Hubbel"
+    },
+    {
+      "name": "rate",
+      "line": "l1",
+      "word": "Rate"
+    },
+    {
+      "name": "zeigefinger",
+      "line": "l2",
+      "word": "Zeigefinger"
+    },
+    {
+      "name": "blind",
+      "line": "l2",
+      "word": "blind"
+    },
+    {
+      "name": "fuenf",
+      "line": "l3",
+      "word": "Fünf"
+    },
+    {
+      "name": "morgen",
+      "line": "l4",
+      "word": "Morgen"
+    },
+    {
+      "name": "pfeil",
+      "line": "l4",
+      "word": "Pfeil"
+    },
+    {
+      "name": "folg",
+      "line": "l4",
+      "word": "Folg"
+    }
+  ]
+}
