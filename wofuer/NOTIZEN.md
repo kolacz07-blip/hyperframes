@@ -2,10 +2,11 @@
 
 Kino-Look (dunkel, Chrom, Orange-Akzente), 9:16, ElevenLabs „George" mit 1,12× Tempo, Projekte unter `wofuer/<thema>/`.
 
-| Nr. | Thema                    | Länge  | Aufrufe | Ø Wiedergabe | Ganz angesehen | Likes | Kommentare | Saves | Shares | Neue Follower | Stand                                |
-| --- | ------------------------ | ------ | ------- | ------------ | -------------- | ----- | ---------- | ----- | ------ | ------------- | ------------------------------------ |
-| 1   | Loch im Flugzeugfenster  | 25,1 s | 1.501   | 7,5 s        | 3,66 %         | 28    | 1          | 1     | 0      | 0             | ~3 h nach Upload (6.12.2026, 14:31)  |
-| 3   | Mini-Tasche an der Jeans | 19,3 s | 1.423   | 5,4 s        | 6,83 %         | 10    | 2          | 2     | 0      | 0             | ~22 h nach Upload (9.12.2026, 17:05) |
+| Nr. | Thema                    | Länge  | Aufrufe | Ø Wiedergabe | Ganz angesehen | Likes | Kommentare | Saves | Shares | Neue Follower | Stand                                 |
+| --- | ------------------------ | ------ | ------- | ------------ | -------------- | ----- | ---------- | ----- | ------ | ------------- | ------------------------------------- |
+| 1   | Loch im Flugzeugfenster  | 25,1 s | 1.501   | 7,5 s        | 3,66 %         | 28    | 1          | 1     | 0      | 0             | ~3 h nach Upload (6.12.2026, 14:31)   |
+| 3   | Mini-Tasche an der Jeans | 19,3 s | 1.423   | 5,4 s        | 6,83 %         | 10    | 2          | 2     | 0      | 0             | ~22 h nach Upload (9.12.2026, 17:05)  |
+| 4   | Hubbel auf F und J       | 16,2 s | 1.395   | 6,4 s        | 11,8 %         | 18    | 0          | 2     | 0      | 4             | ~25 h nach Upload (10.12.2026, 21:04) |
 
 ## Lesart nach Folge 1
 
@@ -45,3 +46,15 @@ Kino-Look (dunkel, Chrom, Orange-Akzente), 9:16, ElevenLabs „George" mit 1,12�
 
 - Tastatur, 16,2 s: F-Taste mit Hubbel riesig ab Bild 0, Hände legen sich bei ~4,4 s auf F und J (Antwort), Buchstaben gehen aus („ohne hinzuschauen“), rechte Hand springt auf den Ziffernblock (5).
 - Teaser Teil 5: Tankanzeige mit blinkendem Pfeil neben der Zapfsäule. Follow-Karte unter den Untertiteln.
+
+## Lesart nach Folge 4
+
+- Bestes Video der Serie: ganz angesehen 11,8 %, Ø 6,4 s von 16,2 s (40 %), 18 Likes (1,3 %), erste Follower (4).
+- Die konkrete Ankündigung („Morgen Teil 5 …“) + Follow-Karte direkt danach bringt Follows – beibehalten.
+- 0 Kommentare trotz Rate-Frage: Kommentar-Frage braucht eine einfache Antwortform (Ja/Nein).
+- Für Folge 5: gleiche Form, ~16 s, Antwort bei ~4 s, Kommentar-Frage als „Ja oder Nein“ in Beschreibung und angepinntem Kommentar.
+
+## Folge 5 – was anders ist
+
+- Tankanzeige, 16,6 s: Pfeil neben der Zapfsäule groß ab Bild 0, Schnitt bei ~4 s auf ein Auto an der Zapfsäule, großer Pfeil zeigt nach rechts, Tankdeckel klappt auf, Zapfpistole geht rein.
+- Regel als Pill: „Pfeil ▶ = Deckel rechts“. Teaser Teil 6: Vorhängeschloss mit leuchtendem Loch unten.

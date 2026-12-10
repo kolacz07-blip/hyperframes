@@ -1,0 +1,742 @@
+<template>
+  <style>
+    #flash {
+      position: absolute;
+      inset: 0;
+      background: #fff2d6;
+      opacity: 0;
+    }
+    #nudge {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 170px;
+      text-align: center;
+    }
+    #nudge-pill {
+      display: inline-block;
+      opacity: 0;
+      padding: 14px 30px;
+      border-radius: 999px;
+      background: rgba(8, 8, 10, 0.8);
+      border: 2px solid #ffb21f;
+      color: #fff;
+      font-weight: 700;
+      font-size: 40px;
+    }
+    #nudge-pill b {
+      color: #ffb21f;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: radial-gradient(90% 60% at 50% 45%, #22180e 0%, #0b0a09 60%, #050505 100%);
+      font-family: "Inter", sans-serif;
+    }
+    .bokeh {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(46px);
+      opacity: 0.26;
+    }
+    #world-canvas {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+    }
+    #vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(75% 55% at 50% 46%, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.7) 100%);
+    }
+    /* ---------- hook text */
+    #hook {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 140px;
+      text-align: center;
+    }
+    #tag {
+      display: inline-block;
+      border: 2px solid rgba(255, 255, 255, 0.4);
+      border-radius: 999px;
+      padding: 12px 30px;
+      color: #fff;
+      font-weight: 700;
+      font-size: 30px;
+      letter-spacing: 0.22em;
+      background: rgba(0, 0, 0, 0.35);
+    }
+    #tag b {
+      color: #ffb21f;
+    }
+    #headline {
+      margin-top: 26px;
+      color: #fff;
+      font-weight: 900;
+      font-size: 104px;
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+      text-shadow: 0 6px 30px rgba(0, 0, 0, 0.9);
+    }
+    #headline .hl {
+      color: #ffb21f;
+    }
+    /* ---------- the ? / ! badge, placed next to the hole every frame */
+    #badge {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 200px;
+      height: 200px;
+    }
+    #badge-in {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.45);
+      box-shadow:
+        0 0 0 6px #ffb21f,
+        0 0 50px 10px rgba(255, 160, 30, 0.45);
+    }
+    .glyph {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffb21f;
+      font-weight: 900;
+      font-size: 140px;
+      line-height: 1;
+    }
+    /* ---------- labels anchored to 3D points */
+    .lbl {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 0;
+      height: 0;
+    }
+    .lbl-in {
+      opacity: 0;
+    }
+    .lbl .dot {
+      position: absolute;
+      left: -11px;
+      top: -11px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #ffb21f;
+      box-shadow: 0 0 18px 4px rgba(255, 170, 40, 0.7);
+    }
+    .lbl .stem {
+      position: absolute;
+      left: -2px;
+      bottom: 0;
+      width: 4px;
+      height: var(--h, 90px);
+      background: linear-gradient(to top, rgba(255, 178, 31, 0.9), rgba(255, 178, 31, 0.2));
+    }
+    .lbl.blue .stem {
+      background: linear-gradient(to top, rgba(143, 196, 255, 0.9), rgba(143, 196, 255, 0.2));
+    }
+    .lbl .txt {
+      position: absolute;
+      left: 0;
+      bottom: var(--h, 90px);
+      transform: translateX(-50%);
+      white-space: nowrap;
+      padding: 10px 24px 12px;
+      border-radius: 14px;
+      background: rgba(8, 8, 10, 0.78);
+      border: 2px solid rgba(255, 178, 31, 0.85);
+      color: #fff;
+      font-weight: 700;
+      font-size: 50px;
+      line-height: 1.1;
+    }
+    .lbl .txt b {
+      color: #ffb21f;
+      font-weight: 900;
+    }
+    .lbl.blue .dot {
+      background: #8fc4ff;
+      box-shadow: 0 0 18px 4px rgba(120, 180, 255, 0.7);
+    }
+    .lbl.blue .txt {
+      border-color: rgba(143, 196, 255, 0.9);
+    }
+    .lbl.blue .txt b {
+      color: #8fc4ff;
+    }
+    /* ---------- follow pill */
+    #follow {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 300px;
+      text-align: center;
+      opacity: 0;
+    }
+    #follow-pill {
+      display: inline-block;
+      padding: 26px 46px 30px;
+      border-radius: 40px;
+      background: rgba(8, 8, 10, 0.82);
+      border: 3px solid #ffb21f;
+      box-shadow: 0 0 60px 6px rgba(255, 160, 30, 0.35);
+    }
+    #follow-top {
+      color: #fff;
+      font-weight: 900;
+      font-size: 64px;
+      letter-spacing: -0.02em;
+    }
+    #follow-user {
+      margin-top: 6px;
+      color: #ffb21f;
+      font-weight: 700;
+      font-size: 50px;
+    }
+    #follow-sub {
+      margin-top: 10px;
+      color: rgba(255, 255, 255, 0.75);
+      font-weight: 700;
+      font-size: 36px;
+    }
+    #teaser {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 230px;
+      text-align: center;
+      opacity: 0;
+    }
+    #teaser-tag {
+      display: inline-block;
+      padding: 12px 30px;
+      border-radius: 999px;
+      background: #ffb21f;
+      color: #111;
+      font-weight: 900;
+      font-size: 36px;
+      letter-spacing: 0.16em;
+    }
+    #teaser-title {
+      margin-top: 24px;
+      color: #fff;
+      font-weight: 900;
+      font-size: 96px;
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+      text-shadow: 0 6px 30px rgba(0, 0, 0, 0.9);
+    }
+    #teaser-title .hl {
+      color: #ffb21f;
+    }
+    #follow {
+      top: 1000px;
+    }
+    #nudge {
+      top: 470px;
+    }
+    #follow {
+      top: 1420px;
+    }
+    #teaser-title {
+      font-size: 86px;
+    }
+      #blind {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 330px;
+      text-align: center;
+    }
+    #blind-pill {
+      display: inline-block;
+      opacity: 0;
+      padding: 16px 36px;
+      border-radius: 999px;
+      background: rgba(8, 8, 10, 0.82);
+      border: 3px solid #8fc4ff;
+      color: #fff;
+      font-weight: 800;
+      font-size: 52px;
+    }
+    #blind-pill b {
+      color: #8fc4ff;
+    }
+  </style>
+  <div id="root" data-composition-id="world" data-width="1080" data-height="1920" data-layout-allow-overlap data-layout-allow-overflow>
+    <div class="bokeh" style="left: -80px; top: 1250px; width: 420px; height: 420px; background: #ff9a2a"></div>
+    <div class="bokeh" style="left: 760px; top: 1420px; width: 300px; height: 300px; background: #ff5a2a"></div>
+    <div class="bokeh" style="left: 820px; top: 90px; width: 260px; height: 260px; background: #3a8cff"></div>
+    <div class="bokeh" style="left: 40px; top: 40px; width: 180px; height: 180px; background: #ffb21f"></div>
+    <canvas id="world-canvas" width="1080" height="1920"></canvas>
+    <div id="vignette"></div>
+
+    <div id="lbl-deckel" style="--h: 170px" class="lbl"><div class="lbl-in"><div class="stem"></div><div class="dot"></div><div class="txt"><b>Tankdeckel</b></div></div></div>
+    <div id="lbl-saeule" style="--h: 220px" class="lbl blue"><div class="lbl-in"><div class="stem"></div><div class="dot"></div><div class="txt"><b>Zapfsäule</b> rechts</div></div></div>
+
+    <div id="badge">
+      <div id="badge-in">
+        <div class="glyph" id="glyph-q">?</div>
+        <div class="glyph" id="glyph-x">!</div>
+      </div>
+    </div>
+
+    <div id="hook">
+      <div id="tag">WOFÜR IST DAS? <b>#5</b></div>
+      <div id="headline">Wofür ist<br /><span class="hl">dieser Pfeil?</span></div>
+    </div>
+    <div id="nudge"><div id="nudge-pill">💬 <b>Rate mal</b> in den Kommentaren</div></div>
+    <div id="blind"><div id="blind-pill">Pfeil <b>▶</b> = Deckel <b>rechts</b></div></div>
+
+    <div id="teaser">
+      <div id="teaser-tag">MORGEN · TEIL 6</div>
+      <div id="teaser-title">Das kleine <span class="hl">Loch</span><br />im Vorhängeschloss</div>
+    </div>
+    <div id="follow">
+      <div id="follow-pill">
+        <div id="follow-top">Folg, um's nicht zu verpassen</div>
+        <div id="follow-user" data-var-text="username">@wasmachtdasteil</div>
+      </div>
+    </div>
+    <div id="flash"></div>
+  </div>
+  <script>
+    (function () {
+      /*TIMING*/ const LINES = {"l1":{"start":0.3,"end":3.721},"l2":{"start":4.063,"end":6.405},"l3":{"start":6.747,"end":10.677},"l4":{"start":11.071,"end":15.31}}; const M = {"pfeil":1.347,"rate":3.099,"seite":5.121,"tankdeckel":5.566,"rechts":7.224,"falsch":9.692,"morgen":11.071,"loch":12.2,"folg":13.496}; /*END TIMING*/
+      const DUR = 16.6;
+      const T = THREE;
+      const clamp01 = (x) => Math.max(0, Math.min(1, x));
+      const ramp = (a, b, t) => clamp01((t - a) / (b - a));
+      const lerp = (a, b, k) => a + (b - a) * k;
+      const io = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+      const out3 = (x) => 1 - Math.pow(1 - x, 3);
+      const outBack = (x) => 1 + 2.2 * Math.pow(x - 1, 3) + 1.2 * Math.pow(x - 1, 2);
+
+      // ---------- shots, derived from the voice
+      const tCar = LINES.l2.start - 0.1; // cut from the gauge to the car at the pump
+      const tArrow = M.seite - 0.25; // big arrow points to the right side
+      const tFlap = M.tankdeckel - 0.1; // fuel flap opens
+      const tHose = M.rechts + 0.4; // nozzle goes in
+      const tCut = LINES.l4.start - 0.15; // cut to the padlock teaser
+
+      // ---------- renderer
+      const canvas = document.getElementById("world-canvas");
+      const renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
+      renderer.setPixelRatio(1);
+      renderer.setSize(1080, 1920, false);
+      renderer.setClearColor(0x000000, 0);
+      const camera = new T.PerspectiveCamera(40, 1080 / 1920, 0.05, 400);
+      const scene = new T.Scene();
+      scene.add(new T.HemisphereLight("#ffe2c0", "#140c06", 0.65));
+      const key = new T.DirectionalLight("#ffd6a0", 1.2);
+      key.position.set(-5, -4, 8);
+      scene.add(key);
+      const rim = new T.DirectionalLight("#7fb0ff", 0.8);
+      rim.position.set(6, 4, 3);
+      scene.add(rim);
+
+      function canvasTex(w, h, draw) {
+        const cv = document.createElement("canvas");
+        cv.width = w;
+        cv.height = h;
+        draw(cv.getContext("2d"), w, h);
+        const tx = new T.CanvasTexture(cv);
+        tx.anisotropy = 8;
+        return tx;
+      }
+      const glowTex = canvasTex(128, 128, (g) => {
+        const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+        gr.addColorStop(0, "rgba(255,176,50,1)");
+        gr.addColorStop(0.3, "rgba(255,176,50,0.45)");
+        gr.addColorStop(1, "rgba(255,176,50,0)");
+        g.fillStyle = gr;
+        g.fillRect(0, 0, 128, 128);
+      });
+      const glow = (s) => {
+        const sp = new T.Sprite(new T.SpriteMaterial({ map: glowTex, transparent: true, depthWrite: false, blending: T.AdditiveBlending }));
+        sp.scale.set(s, s, 1);
+        return sp;
+      };
+      const chrome = new T.MeshStandardMaterial({ color: "#d6dbe2", roughness: 0.18, metalness: 1.0 });
+
+      // ===== fuel gauge teaser (separate place)
+      const gauge = new T.Group();
+      
+      scene.add(gauge);
+      const faceTex = canvasTex(1024, 1024, (g) => {
+        const c = 512;
+        const gr = g.createRadialGradient(c, c, 0, c, c, 512);
+        gr.addColorStop(0, "#1b1d22");
+        gr.addColorStop(1, "#08090b");
+        g.fillStyle = gr;
+        g.beginPath();
+        g.arc(c, c, 512, 0, Math.PI * 2);
+        g.fill();
+        // scale: from E (lower left) to F (lower right) over the top
+        const a0 = Math.PI * 0.8, a1 = Math.PI * 2.2;
+        for (let i = 0; i <= 8; i++) {
+          const a = a0 + ((a1 - a0) * i) / 8;
+          const big = i % 4 === 0;
+          g.strokeStyle = i === 0 ? "#ff4a2a" : "#e9edf2";
+          g.lineWidth = big ? 18 : 9;
+          g.beginPath();
+          g.moveTo(c + Math.cos(a) * 420, c + Math.sin(a) * 420);
+          g.lineTo(c + Math.cos(a) * (big ? 330 : 370), c + Math.sin(a) * (big ? 330 : 370));
+          g.stroke();
+        }
+        g.fillStyle = "#e9edf2";
+        g.font = "900 96px Inter, sans-serif";
+        g.textAlign = "center";
+        g.textBaseline = "middle";
+        g.fillText("E", c + Math.cos(a0) * 250, c + Math.sin(a0) * 250);
+        g.fillText("F", c + Math.cos(a1) * 250, c + Math.sin(a1) * 250);
+        g.font = "700 64px Inter, sans-serif";
+        g.fillText("½", c, c - 250);
+        // fuel pump icon
+        g.save();
+        g.translate(c - 60, c + 210);
+        g.fillStyle = "#e9edf2";
+        g.fillRect(-55, -80, 110, 160);
+        g.fillStyle = "#08090b";
+        g.fillRect(-35, -60, 70, 45);
+        g.fillStyle = "#e9edf2";
+        g.fillRect(-75, 70, 150, 22);
+        g.strokeStyle = "#e9edf2";
+        g.lineWidth = 14;
+        g.beginPath();
+        g.moveTo(55, -50);
+        g.lineTo(90, -20);
+        g.lineTo(90, 40);
+        g.quadraticCurveTo(90, 60, 75, 60);
+        g.stroke();
+        g.restore();
+      });
+      const face = new T.Mesh(new T.CircleGeometry(1.5, 64), new T.MeshBasicMaterial({ map: faceTex }));
+      gauge.add(face);
+      const bezel = new T.Mesh(new T.TorusGeometry(1.55, 0.1, 16, 80), chrome);
+      gauge.add(bezel);
+      // the little arrow next to the pump: the hero of part 5
+      const arrowShape = new T.Shape();
+      arrowShape.moveTo(0, 0.14);
+      arrowShape.lineTo(0.2, 0);
+      arrowShape.lineTo(0, -0.14);
+      arrowShape.closePath();
+      const arrow = new T.Mesh(new T.ShapeGeometry(arrowShape), new T.MeshBasicMaterial({ color: "#ffb21f", transparent: true }));
+      arrow.position.set(0.16, -0.62, 0.02);
+      gauge.add(arrow);
+      const arrowGlow = glow(1.1);
+      arrowGlow.position.set(0.25, -0.62, 0.1);
+      gauge.add(arrowGlow);
+      const needle = new T.Group();
+      const nd = new T.Mesh(new T.BoxGeometry(0.05, 1.15, 0.03), new T.MeshBasicMaterial({ color: "#ff5a2a" }));
+      nd.position.y = 0.55;
+      needle.add(nd);
+      const hub = new T.Mesh(new T.CylinderGeometry(0.12, 0.12, 0.08, 24), chrome);
+      hub.rotation.x = Math.PI / 2;
+      needle.add(hub);
+      needle.position.z = 0.05;
+      gauge.add(needle);
+
+
+
+      // ===== car at the pump (separate place). Car points away from the camera (+y), so its right side is screen-right.
+      const lot = new T.Group();
+      lot.position.set(40, 0, 0);
+      scene.add(lot);
+      const groundTex = canvasTex(512, 512, (g) => {
+        g.fillStyle = "#16171b";
+        g.fillRect(0, 0, 512, 512);
+        for (let i = 0; i < 3000; i++) {
+          g.fillStyle = `rgba(255,255,255,${((i * 37) % 100) / 2500})`;
+          g.fillRect((i * 97) % 512, (i * 53) % 512, 2, 2);
+        }
+      });
+      groundTex.wrapS = groundTex.wrapT = T.RepeatWrapping;
+      groundTex.repeat.set(4, 4);
+      const ground = new T.Mesh(new T.PlaneGeometry(40, 40), new T.MeshStandardMaterial({ map: groundTex, roughness: 0.9 }));
+      lot.add(ground);
+      const lineMat = new T.MeshBasicMaterial({ color: "#e9edf2", transparent: true, opacity: 0.55 });
+      [-1.7, 4.0].forEach((x) => {
+        const l = new T.Mesh(new T.PlaneGeometry(0.12, 14), lineMat);
+        l.position.set(x, 1, 0.01);
+        lot.add(l);
+      });
+      // car
+      const car = new T.Group();
+      lot.add(car);
+      const paint = new T.MeshStandardMaterial({ color: "#b8322a", roughness: 0.32, metalness: 0.55 });
+      const glass = new T.MeshStandardMaterial({ color: "#0e1622", roughness: 0.1, metalness: 0.8 });
+      const black = new T.MeshStandardMaterial({ color: "#0b0b0d", roughness: 0.7 });
+      const body = new T.Mesh(new T.BoxGeometry(2.0, 4.3, 0.75), paint);
+      body.position.z = 0.8;
+      car.add(body);
+      const cabin = new T.Mesh(new T.BoxGeometry(1.72, 2.1, 0.62), glass);
+      cabin.position.set(0, -0.25, 1.48);
+      car.add(cabin);
+      const roof = new T.Mesh(new T.BoxGeometry(1.6, 1.7, 0.08), paint);
+      roof.position.set(0, -0.3, 1.82);
+      car.add(roof);
+      [[-1, 1.35], [1, 1.35], [-1, -1.4], [1, -1.4]].forEach(([x, y]) => {
+        const w = new T.Mesh(new T.CylinderGeometry(0.42, 0.42, 0.3, 20), black);
+        w.rotation.z = Math.PI / 2;
+        w.position.set(x * 0.98, y, 0.42);
+        car.add(w);
+      });
+      const tail = new T.MeshStandardMaterial({ color: "#ff2a1a", emissive: "#ff2010", emissiveIntensity: 0.9 });
+      [-0.7, 0.7].forEach((x) => {
+        const l = new T.Mesh(new T.BoxGeometry(0.5, 0.06, 0.16), tail);
+        l.position.set(x, -2.16, 0.95);
+        car.add(l);
+      });
+      // fuel flap on the right rear, hinged at its front edge
+      const FLAP = new T.Vector3(1.01, -1.05, 1.0);
+      const flapHole = new T.Mesh(new T.BoxGeometry(0.02, 0.4, 0.4), black);
+      flapHole.position.copy(FLAP);
+      car.add(flapHole);
+      const flapPiv = new T.Group();
+      flapPiv.position.set(FLAP.x + 0.02, FLAP.y + 0.21, FLAP.z);
+      car.add(flapPiv);
+      const flapMat = new T.MeshStandardMaterial({ color: "#b8322a", roughness: 0.32, metalness: 0.55, emissive: "#ff8a00", emissiveIntensity: 0 });
+      const flap = new T.Mesh(new T.BoxGeometry(0.04, 0.42, 0.42), flapMat);
+      flap.position.y = -0.21;
+      flapPiv.add(flap);
+      const flapGlow = glow(1.4);
+      flapGlow.position.set(FLAP.x + 0.15, FLAP.y, FLAP.z);
+      car.add(flapGlow);
+      // pump island on the right
+      const PUMP = new T.Vector3(3.0, -0.9, 0);
+      const island = new T.Mesh(new T.BoxGeometry(1.2, 3.2, 0.2), new T.MeshStandardMaterial({ color: "#2a2c31", roughness: 0.8 }));
+      island.position.set(PUMP.x, PUMP.y, 0.1);
+      lot.add(island);
+      const pumpTex = canvasTex(128, 256, (g) => {
+        g.fillStyle = "#e9edf2";
+        g.fillRect(0, 0, 128, 256);
+        g.fillStyle = "#ffb21f";
+        g.fillRect(0, 0, 128, 46);
+        g.fillStyle = "#101216";
+        g.fillRect(18, 70, 92, 60);
+        g.fillStyle = "#ffb21f";
+        g.font = "700 30px Inter, sans-serif";
+        g.textAlign = "center";
+        g.fillText("1,79", 64, 110);
+      });
+      const pump = new T.Mesh(new T.BoxGeometry(0.6, 0.8, 2.0), [
+        new T.MeshStandardMaterial({ map: pumpTex, roughness: 0.5 }),
+        new T.MeshStandardMaterial({ map: pumpTex, roughness: 0.5 }),
+        new T.MeshStandardMaterial({ color: "#d8dce2", roughness: 0.5 }),
+        new T.MeshStandardMaterial({ color: "#d8dce2", roughness: 0.5 }),
+        new T.MeshStandardMaterial({ color: "#ffb21f", roughness: 0.5 }),
+        new T.MeshStandardMaterial({ color: "#d8dce2", roughness: 0.5 }),
+      ]);
+      pump.position.set(PUMP.x, PUMP.y, 1.2);
+      lot.add(pump);
+      // hose from the pump to the flap (rebuilt per frame)
+      const hosePts = [];
+      for (let i = 0; i <= 24; i++) hosePts.push(new T.Vector3());
+      const hoseCurve = new T.CatmullRomCurve3(hosePts);
+      let hose = null;
+      const nozzle = new T.Mesh(new T.BoxGeometry(0.42, 0.12, 0.14), black);
+      lot.add(nozzle);
+      // the big arrow above the car, pointing right
+      const arrowShape2 = new T.Shape();
+      arrowShape2.moveTo(-1.2, 0.22);
+      arrowShape2.lineTo(0.2, 0.22);
+      arrowShape2.lineTo(0.2, 0.55);
+      arrowShape2.lineTo(1.0, 0);
+      arrowShape2.lineTo(0.2, -0.55);
+      arrowShape2.lineTo(0.2, -0.22);
+      arrowShape2.lineTo(-1.2, -0.22);
+      arrowShape2.closePath();
+      const bigArrowMat = new T.MeshBasicMaterial({ color: "#ffb21f", transparent: true, side: T.DoubleSide });
+      const bigArrow = new T.Mesh(new T.ShapeGeometry(arrowShape2), bigArrowMat);
+      lot.add(bigArrow);
+      const bigGlow = glow(3.2);
+      lot.add(bigGlow);
+
+      // ===== padlock teaser (separate place)
+      const lockG = new T.Group();
+      lockG.position.set(80, 0, 0);
+      scene.add(lockG);
+      const brass = new T.MeshStandardMaterial({ color: "#d4a84e", roughness: 0.35, metalness: 0.45, emissive: "#3a2a10" });
+      const lockBody = new T.Mesh(new T.BoxGeometry(1.7, 1.45, 0.7), brass);
+      lockG.add(lockBody);
+      const shackle = new T.Mesh(new T.TorusGeometry(0.55, 0.12, 16, 40, Math.PI), chrome);
+      shackle.position.y = 0.95;
+      lockG.add(shackle);
+      [-0.55, 0.55].forEach((x) => {
+        const leg = new T.Mesh(new T.CylinderGeometry(0.12, 0.12, 0.3, 16), chrome);
+        leg.position.set(x, 0.85, 0);
+        lockG.add(leg);
+      });
+      const kh = new T.Mesh(new T.CylinderGeometry(0.1, 0.1, 0.02, 20), black);
+      kh.rotation.x = Math.PI / 2;
+      kh.position.set(0, 0.1, 0.36);
+      lockG.add(kh);
+      const kh2 = new T.Mesh(new T.BoxGeometry(0.07, 0.3, 0.02), black);
+      kh2.position.set(0, -0.08, 0.36);
+      lockG.add(kh2);
+      // the little hole in the bottom
+      const hole = new T.Mesh(new T.CylinderGeometry(0.08, 0.08, 0.02, 16), black);
+      hole.position.set(0.45, -0.73, 0.05);
+      lockG.add(hole);
+      const holeGlow = glow(1.0);
+      holeGlow.position.set(0.45, -0.8, 0.1);
+      lockG.add(holeGlow);
+      lockG.rotation.set(0.0, 0, 0);
+
+      // ---------- camera
+      const ap = arrow.position;
+      const CAM = {
+        A0: { p: [0.2, -1.4, 4.6], l: [0.2, -0.25, 0] },
+        A1: { p: [0.22, -1.2, 3.6], l: [0.22, -0.3, 0] },
+        C0: { p: [41.2, -12.5, 10.0], l: [41.2, -0.6, 0.6] },
+        C1: { p: [41.4, -11.0, 9.0], l: [41.4, -0.8, 0.6] },
+        C2: { p: [43.0, -7.4, 5.0], l: [41.6, -0.6, 0.8] },
+        L0: { p: [80, -2.6, 10.4], l: [80, 0.15, 0] },
+        L1: { p: [80, -2.4, 9.6], l: [80, 0.2, 0] },
+      };
+      function camAt(t) {
+        let a, b, k;
+        if (t < tCar) [a, b, k] = [CAM.A0, CAM.A1, io(ramp(0.2, M.rate, t))];
+        else if (t < M.rechts - 0.3) [a, b, k] = [CAM.C0, CAM.C1, out3(ramp(tCar, M.rechts - 0.3, t))];
+        else if (t < tCut) [a, b, k] = [CAM.C1, CAM.C2, io(ramp(M.rechts - 0.3, M.rechts + 0.8, t))];
+        else [a, b, k] = [CAM.L0, CAM.L1, out3(ramp(tCut, DUR, t))];
+        return { p: a.p.map((v, j) => lerp(v, b.p[j], k)), l: a.l.map((v, j) => lerp(v, b.l[j], k)) };
+      }
+
+      // ---------- anchors
+      const v3 = new T.Vector3();
+      function toScreen(obj, x, y, z) {
+        v3.set(x, y, z);
+        obj.localToWorld(v3);
+        v3.project(camera);
+        return [(v3.x * 0.5 + 0.5) * 1080, (-v3.y * 0.5 + 0.5) * 1920];
+      }
+      const place = (id, xy) => {
+        const el = document.getElementById(id);
+        el.style.left = Math.max(300, Math.min(780, xy[0])).toFixed(1) + "px";
+        el.style.top = xy[1].toFixed(1) + "px";
+      };
+      const badge = document.getElementById("badge");
+
+      // ---------- render (pure function of t)
+      function render(t) {
+        const pulse = 0.7 + 0.3 * Math.sin(t * 6.5);
+        gauge.visible = t < tCar;
+        lot.visible = t >= tCar && t < tCut;
+        lockG.visible = t >= tCut;
+
+        // gauge: needle near E, the arrow blinks from "Pfeil" on
+        needle.rotation.z = 1.75 + 0.03 * Math.sin(t * 3);
+        const blink = ramp(M.pfeil - 0.1, M.pfeil + 0.1, t);
+        arrow.material.opacity = 0.55 + 0.45 * (0.4 + 0.6 * blink) * pulse;
+        arrowGlow.material.opacity = (0.3 + 0.7 * blink) * (0.6 + 0.4 * pulse);
+
+        // big arrow slides in from the left and points at the right side
+        const ar = outBack(ramp(tArrow, tArrow + 0.5, t));
+        bigArrow.visible = bigGlow.visible = t > tArrow;
+        bigArrow.position.set(lerp(-1.6, 0.8, ar) + 0.12 * Math.sin(t * 7) * ar, -0.9, 2.6);
+        bigArrow.scale.setScalar(0.6 + 0.4 * ar);
+        bigArrowMat.opacity = clamp01(ar) * (0.8 + 0.2 * pulse);
+        bigGlow.position.set(bigArrow.position.x + 0.4, -0.9, 2.65);
+        bigGlow.material.opacity = 0.6 * clamp01(ar) * pulse;
+
+        // flap opens and glows
+        const op = outBack(ramp(tFlap, tFlap + 0.45, t));
+        flapPiv.rotation.z = 1.5 * op;
+        flapMat.emissiveIntensity = 0.5 * ramp(tFlap - 0.3, tFlap, t) * pulse;
+        flapGlow.material.opacity = 0.8 * ramp(tFlap - 0.3, tFlap + 0.2, t) * pulse * (1 - 0.5 * ramp(tHose, tHose + 0.5, t));
+
+        // nozzle: hangs at the pump, then swings into the flap
+        const hk = io(ramp(tHose - 0.3, tHose + 0.4, t));
+        const nzPark = new T.Vector3(PUMP.x - 0.42, PUMP.y, 1.3);
+        const nzIn = new T.Vector3(FLAP.x + 0.22, FLAP.y, FLAP.z);
+        const nz = nzPark.clone().lerp(nzIn, hk);
+        nz.z += Math.sin(hk * Math.PI) * 0.5;
+        nozzle.position.copy(nz);
+        nozzle.rotation.y = lerp(-1.2, 0.2, hk);
+        const start = new T.Vector3(PUMP.x - 0.3, PUMP.y + 0.1, 1.9);
+        const end = new T.Vector3(nz.x + 0.2, nz.y, nz.z + 0.05);
+        for (let i = 0; i <= 24; i++) {
+          const u = i / 24;
+          hosePts[i].lerpVectors(start, end, u);
+          hosePts[i].z -= Math.sin(u * Math.PI) * lerp(1.1, 0.7, hk);
+        }
+        if (hose) {
+          lot.remove(hose);
+          hose.geometry.dispose();
+        }
+        hose = new T.Mesh(new T.TubeGeometry(hoseCurve, 40, 0.05, 6, false), black);
+        lot.add(hose);
+
+        // padlock: turns a little so the hole underneath shows, hole glows on "Loch"
+        lockG.rotation.z = lerp(-0.35, -0.15, out3(ramp(tCut, DUR, t)));
+        holeGlow.material.opacity = ramp(M.loch - 0.1, M.loch + 0.2, t) * (0.6 + 0.4 * pulse);
+
+        const c = camAt(t);
+        camera.position.set(c.p[0], c.p[1], c.p[2]);
+        camera.lookAt(c.l[0], c.l[1], c.l[2]);
+        camera.updateMatrixWorld();
+        scene.updateMatrixWorld(true);
+        renderer.render(scene, camera);
+
+        const ab = toScreen(gauge, ap.x + 0.2, ap.y, 0);
+        badge.style.left = Math.max(40, Math.min(840, ab[0] - 90)).toFixed(1) + "px";
+        badge.style.top = (ab[1] - 430).toFixed(1) + "px";
+        place("lbl-deckel", toScreen(car, FLAP.x + 0.1, FLAP.y, FLAP.z + 0.25));
+        place("lbl-saeule", toScreen(lot, PUMP.x - 0.3, PUMP.y, 1.0));
+      }
+
+      // ---------- timeline
+      const tl = gsap.timeline({ paused: true });
+      const state = { t: 0 };
+      tl.to(state, { t: DUR, duration: DUR, ease: "none", onUpdate: () => render(state.t) }, 0);
+      function showLabel(id, a, b) {
+        const el = "#" + id + " .lbl-in";
+        tl.fromTo(el, { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)", immediateRender: false }, a);
+        tl.to(el, { opacity: 0, duration: 0.15, ease: "power2.in" }, b - 0.15);
+      }
+      showLabel("lbl-deckel", tFlap + 0.2, tCut);
+      showLabel("lbl-saeule", M.rechts + 0.1, M.falsch + 0.4);
+
+      // hook text + ? badge from frame 0; ? turns into ! right before the cut
+      tl.fromTo("#hook", { opacity: 1, y: 0 }, { opacity: 0, y: -40, duration: 0.2, ease: "power2.in" }, tCar - 0.25);
+      tl.fromTo("#glyph-x", { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+      tl.to("#glyph-q", { opacity: 0, scale: 0.4, rotation: -90, duration: 0.18, ease: "power2.in" }, tCar - 0.45);
+      tl.to("#glyph-x", { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2.5)" }, tCar - 0.3);
+      tl.to("#badge-in", { opacity: 0, duration: 0.05 }, tCar);
+
+      // "Rate mal" prompt on "Rate", before the answer
+      tl.fromTo("#nudge-pill", { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.25, ease: "back.out(2)", immediateRender: false }, M.rate - 0.1);
+      tl.to("#nudge-pill", { opacity: 0, duration: 0.15, ease: "power2.in" }, tCar - 0.15);
+
+      // the rule as a pill
+      tl.fromTo("#blind-pill", { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.25, ease: "back.out(2)", immediateRender: false }, M.rechts - 0.3);
+      tl.to("#blind-pill", { opacity: 0, duration: 0.2, ease: "power2.in" }, tCut - 0.2);
+
+      // flash cuts, teaser for part 6, follow
+      [tCar, tCut].forEach((tc) => {
+        tl.fromTo("#flash", { opacity: 0 }, { opacity: 0.55, duration: 0.06, ease: "power2.out", immediateRender: false }, tc - 0.06);
+        tl.to("#flash", { opacity: 0, duration: 0.22, ease: "power2.in" }, tc);
+      });
+      tl.fromTo("#teaser", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out", immediateRender: false }, M.morgen - 0.1);
+      tl.fromTo("#follow", { opacity: 0 }, { opacity: 1, duration: 0.2, immediateRender: false }, M.folg - 0.15);
+      tl.fromTo("#follow-pill", { scale: 0.7, y: 40 }, { scale: 1, y: 0, duration: 0.45, ease: "back.out(1.8)", immediateRender: false }, M.folg - 0.15);
+      tl.to("#follow-pill", { scale: 1.06, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.out" }, M.folg + 0.4);
+
+      render(0);
+      window.__timelines["world"] = tl;
+    })();
+  </script>
+</template>

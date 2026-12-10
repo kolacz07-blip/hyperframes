@@ -1,0 +1,78 @@
+{
+  "title": "Wofür ist das? #5 – der Pfeil an der Tankanzeige",
+  "note": "Kino-Look, 9:16. Nach Folge 4 (erste Follower): gleiche Form, ~15 s, Teil 6 konkret ankündigen.",
+  "duration": 16.6,
+  "lines": [
+    {
+      "id": "l1",
+      "start": 0.3,
+      "end": 3,
+      "text": "Wofür ist der kleine Pfeil an deiner Tankanzeige? Rate mal!"
+    },
+    {
+      "id": "l2",
+      "start": 3.2,
+      "end": 6,
+      "text": "Er zeigt dir, auf welcher Seite dein Tankdeckel ist."
+    },
+    {
+      "id": "l3",
+      "start": 6.2,
+      "end": 9.8,
+      "text": "Pfeil nach rechts? Dann tankst du rechts – nie wieder falsch an die Säule!"
+    },
+    {
+      "id": "l4",
+      "start": 10,
+      "end": 14,
+      "text": "Morgen: das kleine Loch im Vorhängeschloss. Folg, damit du's nicht verpasst!"
+    }
+  ],
+  "marks": [
+    {
+      "name": "pfeil",
+      "line": "l1",
+      "word": "Pfeil"
+    },
+    {
+      "name": "rate",
+      "line": "l1",
+      "word": "Rate"
+    },
+    {
+      "name": "seite",
+      "line": "l2",
+      "word": "Seite"
+    },
+    {
+      "name": "tankdeckel",
+      "line": "l2",
+      "word": "Tankdeckel"
+    },
+    {
+      "name": "rechts",
+      "line": "l3",
+      "word": "rechts"
+    },
+    {
+      "name": "falsch",
+      "line": "l3",
+      "word": "falsch"
+    },
+    {
+      "name": "morgen",
+      "line": "l4",
+      "word": "Morgen"
+    },
+    {
+      "name": "loch",
+      "line": "l4",
+      "word": "Loch"
+    },
+    {
+      "name": "folg",
+      "line": "l4",
+      "word": "Folg"
+    }
+  ]
+}
